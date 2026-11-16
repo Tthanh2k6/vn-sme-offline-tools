@@ -1,32 +1,46 @@
 # vn-sme-offline-tools
 
-Offline browser tools for Vietnamese small businesses: VietQR cashier, receivables aging, wholesale quotes, fleet fuel reconciliation, e-invoice XML checks and a few more.
+Nine single-page tools for Vietnamese small businesses, running in the browser with no server: VietQR cashier, receivables aging, wholesale quotes, fleet fuel and toll reconciliation, e-invoice XML checks and a few more. Data stays on your device.
 
-*Bộ công cụ chạy offline trong trình duyệt cho hộ kinh doanh và doanh nghiệp nhỏ Việt Nam.*
+*Bộ 9 công cụ chạy ngay trong trình duyệt cho hộ kinh doanh và doanh nghiệp nhỏ: tạo VietQR thu tiền, đối chiếu công nợ, báo giá sỉ, đối soát đội xe, kiểm tra hóa đơn XML. Dữ liệu nằm trên máy bạn, không gửi đi đâu.*
 
-**Status:** Built as demos/templates; adapt fields to each business.
+Status: demos and templates. Adapt the fields to your own business before relying on the numbers.
 
-<p>
-  <a href="https://tthanh2k6.github.io/vn-sme-offline-tools/"><img src="https://img.shields.io/badge/M%E1%BB%9F_demo-Open_live_demo-E0461D?style=for-the-badge&logo=githubpages&logoColor=white" alt="Mở demo / Open live demo" /></a>
-  <a href="assets/video/gioi-thieu-720p.mp4"><img src="https://img.shields.io/badge/Video_tour-41s-1C1B19?style=for-the-badge" alt="Video tour, 41 seconds" /></a>
-</p>
+## Try it
 
-<a href="https://tthanh2k6.github.io/vn-sme-offline-tools/"><img src="assets/tour.gif" alt="Real screens: B2B debt aging, fleet reconciliation, VietQR cashier, wholesale quote" width="100%" /></a>
+Open https://tthanh2k6.github.io/vn-sme-offline-tools/ (GitHub Pages), or clone the repo and open `index.html` in Chrome, Edge or Firefox:
 
-**Live demo:** https://tthanh2k6.github.io/vn-sme-offline-tools/ · **Video tour (41 s, no sound):** [assets/video/gioi-thieu-720p.mp4](assets/video/gioi-thieu-720p.mp4)
+```
+git clone https://github.com/Tthanh2k6/vn-sme-offline-tools.git
+```
+
+Keep the folder structure, because the pages load fonts from `assets/fonts/`.
+
+A 41-second silent video tour is in [assets/video/gioi-thieu-720p.mp4](assets/video/gioi-thieu-720p.mp4).
+
+<a href="https://tthanh2k6.github.io/vn-sme-offline-tools/"><img src="assets/tour.gif" alt="Screens of the debt aging, fleet reconciliation, VietQR cashier and wholesale quote tools" width="100%" /></a>
+
+## Example: fleet reconciler
+
+[`tools/fleet-reconciler.html`](tools/fleet-reconciler.html) loads sample data for a distribution fleet. With that sample, the summary row shows 1.820 km driven, a fuel norm of 333,0 L against 375,2 L actually filled (45,5 L over), VETC toll reconciliation of 1.767.000 đ, and a driver pay total of 5.192.771 đ after deducting excess fuel and wrong-route tolls. Import your own trip sheet with the "Nhập file excel / CSV" button.
+
+![Fleet fuel, toll and driver pay reconciler](assets/screenshots/fleet-reconciler.png)
 
 ## How it works
 
-- Every tool is a single HTML page with vanilla JavaScript. There is no server, no build step and no account.
-- Data you type or import stays on your device; nothing is uploaded unless you turn on one of the optional features below. The fleet reconciler and the year-end party check-in save their state in `localStorage`, so a page refresh does not lose your work there. The VietQR cashier only remembers its webhook settings; its sales list starts again from the sample data on reload.
-- All names, tax IDs, phone numbers and bank accounts in the sample data are placeholders (for example `0100000001`, `0900 000 000`, account `0000000000`). The QR codes are locked to the placeholder account until you enter your own.
-- Optional features that talk to the network are off by default: the VietQR cashier can call a Google Apps Script webhook if you paste its URL, the wholesale quote builder can load a price list from a published Google Sheets CSV link, and the cashier can show a QR image from the public `img.vietqr.io` API. Everything else works without a connection.
-- The Apps Script that would receive SePay / Casso payment notifications for the cashier (`sepay_casso_telegram_sheets_webhook.gs`, named in the cashier page) is not included in this repository yet. Without it, the cashier cannot see real bank transfers: the voice alert can only be tried with the built-in simulation buttons, so it does not by itself protect against fake transfer screenshots.
+- Each tool is one HTML page with vanilla JavaScript. No server, build step or account.
+- The fleet reconciler and the year-end party check-in save their state in `localStorage`, so a refresh keeps your work. The VietQR cashier stores only its webhook settings; its sales list returns to the sample data on reload.
+- All names, tax IDs, phone numbers and bank accounts in the sample data are placeholders (for example `0100000001`, `0900 000 000`, account `0000000000`). Enter your own details before using the QR codes.
+- Three optional features use the network and stay off until you configure them: the cashier can call a Google Apps Script webhook if you paste its URL, the quote builder can load a price list from a published Google Sheets CSV link, and the cashier can show a QR image from the public `img.vietqr.io` API. Everything else works offline.
 
-## Run it
+## Known gaps
 
-- **Online demo:** https://tthanh2k6.github.io/vn-sme-offline-tools/ (GitHub Pages)
-- **Locally:** download or clone the repo and open `index.html` in Chrome, Edge or Firefox. Keep the folder structure: the tools load fonts from `assets/fonts/`.
+- The Apps Script that would receive SePay / Casso payment notifications (`sepay_casso_telegram_sheets_webhook.gs`, named in the cashier page) is not in this repository. Without it the cashier cannot see real bank transfers. The voice alert runs only from the simulation buttons, so it does not yet protect against fake transfer screenshots.
+- The party check-in badge is a decorative pattern, not a scannable QR code. Guests are checked in by typing the ticket code or with a keyboard-mode barcode scanner.
+- The nail salon booking form is not connected to anything. It only shows a confirmation popup.
+- The fleet reconciler rejects old `.xls` files. Save them as `.xlsx` or `.csv` first.
+
+## Files
 
 ```
 index.html              hub page
@@ -37,19 +51,19 @@ assets/screenshots/     1280x800 screenshots used by the hub and this README
 
 ## Tools
 
-### 1. Dynamic VietQR cashier with payment voice alert
+### 1. VietQR cashier with voice alert
 
 *VietQR động & loa thu ngân* · [`tools/vietqr-cashier.html`](tools/vietqr-cashier.html)
 
-Builds a per-order VietQR (EMVCo payload and QR encoded in the page), reads the amount aloud when a payment is confirmed, and keeps a reconciliation ledger.
+Builds a VietQR per order (EMVCo payload and QR matrix generated in the page), reads the amount aloud when a payment is confirmed, and keeps a reconciliation ledger.
 
-![Dynamic VietQR cashier with payment voice alert](assets/screenshots/vietqr-cashier.png)
+![VietQR cashier with voice alert](assets/screenshots/vietqr-cashier.png)
 
 ### 2. B2B receivables aging and reconciliation
 
 *Thu hồi & đối chiếu công nợ B2B* · [`tools/ar-aging.html`](tools/ar-aging.html)
 
-Imports CSV/TSV, buckets invoices by days overdue, prints an A4 confirmation letter with a VietQR, and drafts 3-level Zalo reminders.
+Imports CSV/TSV, buckets invoices by days overdue, prints an A4 confirmation letter with a VietQR, and drafts Zalo reminders at 3 levels.
 
 ![B2B receivables aging and reconciliation](assets/screenshots/ar-aging.png)
 
@@ -57,7 +71,7 @@ Imports CSV/TSV, buckets invoices by days overdue, prints an A4 confirmation let
 
 *Báo giá sỉ & quà tặng doanh nghiệp* · [`tools/wholesale-quote.html`](tools/wholesale-quote.html)
 
-Tiered volume discounts, split 8%/10% VAT, a deposit VietQR and a printable A4 quotation.
+Volume-tier discounts, VAT split between 8% and 10% lines, a deposit VietQR and a printable A4 quotation.
 
 ![Wholesale and corporate gift quote builder](assets/screenshots/wholesale-quote.png)
 
@@ -89,34 +103,30 @@ Reads e-invoice .xml/.zip files, removes duplicates, flags tax-ID format issues,
 
 *Đối soát đội xe* · [`tools/fleet-reconciler.html`](tools/fleet-reconciler.html)
 
-Imports trip sheets from Excel (.xlsx) or CSV, compares fuel used against the norm, checks VETC toll charges, and computes driver pay.
+Imports trip sheets from Excel (.xlsx) or CSV, compares fuel used against the norm, checks VETC toll charges, and computes driver pay. Screenshot above.
 
-![Fleet fuel, toll and driver pay reconciler](assets/screenshots/fleet-reconciler.png)
-
-### 8. Year-end party QR check-in and lucky draw
+### 8. Year-end party check-in and lucky draw
 
 *Check-in QR & quay số year-end party* · [`tools/yep-lucky-draw.html`](tools/yep-lucky-draw.html)
 
-Gives each guest a ticket code with a QR-style badge, checks guests in by ticket code (typed, or read by a keyboard-mode barcode scanner), blocks duplicate check-ins, and runs the stage draw with crypto.getRandomValues. The badge is a decorative pattern generated in the page, not a standard scannable QR code.
+Gives each guest a ticket code and badge, checks guests in by ticket code, blocks duplicate check-ins, and runs the stage draw with `crypto.getRandomValues`.
 
-![Year-end party QR check-in and lucky draw](assets/screenshots/yep-lucky-draw.png)
+![Year-end party check-in and lucky draw](assets/screenshots/yep-lucky-draw.png)
 
 ### 9. Nail salon booking page template
 
 *Mẫu website tiệm nail (Mỹ / Úc)* · [`tools/nail-salon-booking.html`](tools/nail-salon-booking.html)
 
-Landing and booking page for Vietnamese-owned nail salons abroad; name, address, hours and currency come from URL parameters. The booking form is not connected to anything yet: it only shows a confirmation popup, so wire it to a booking system or form service before using it with real customers.
+Landing and booking page for Vietnamese-owned nail salons abroad. Name, address, hours and currency come from URL parameters. Connect the booking form to a booking system or form service before real customers use it (see Known gaps).
 
 ![Nail salon booking page template](assets/screenshots/nail-salon-booking.png)
 
-## Tech notes
+## Technical notes
 
-- Plain HTML, CSS and JavaScript. No frameworks and no third-party scripts.
-- VietQR payloads follow the EMVCo / NAPAS 247 format (with CRC16) and the QR matrix is encoded in the page, so the cashier works offline.
-- The fleet reconciler reads `.xlsx` files without a library: it unzips the workbook with the browser's `DecompressionStream('deflate-raw')`, then parses `sharedStrings.xml` and the sheet XML. It also accepts CSV with comma or semicolon separators, Vietnamese column names, Excel date serials and `1.234,5` style numbers. The e-invoice reconciler uses the same approach for `.zip` archives of invoice XML.
-- Exports are CSV (UTF-8 with BOM so Excel shows Vietnamese correctly) or `.xls` built from HTML tables; printable pages use `@media print` for A4.
-- The year-end party draw uses `crypto.getRandomValues`.
-- Fonts are shared from `assets/fonts/` instead of being embedded in each page.
+- Plain HTML, CSS and JavaScript, with no frameworks and no third-party scripts.
+- VietQR payloads follow the EMVCo / NAPAS 247 format with CRC16. The QR matrix is generated in the page, so the cashier works offline.
+- The fleet reconciler reads `.xlsx` without a library: it unzips the workbook with the browser's `DecompressionStream('deflate-raw')`, then parses `sharedStrings.xml` and the sheet XML. It also accepts CSV with comma or semicolon separators, Vietnamese column names, Excel date serials and `1.234,5` style numbers. The e-invoice reconciler uses the same approach for `.zip` archives of invoice XML.
+- Exports are CSV (UTF-8 with BOM so Excel shows Vietnamese correctly) or `.xls` built from HTML tables. Printable pages use `@media print` for A4.
 
 ## License
 
