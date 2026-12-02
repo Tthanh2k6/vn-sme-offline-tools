@@ -1,0 +1,264 @@
+/* ==========================================================================
+   VN-SME Offline Tools — Warm Editorial / Tactile Paper Ledger Theme
+   Shared across index.html and all 9 tools/*.html (100% offline local fonts)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Work Sans';
+  font-weight: 400;
+  font-style: normal;
+  src: url('fonts/WorkSans-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-weight: 700;
+  font-style: normal;
+  src: url('fonts/WorkSans-Bold.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-style: normal;
+  src: url('fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  /* Core Warm Paper Ledger Tokens */
+  --paper: #F1EFEA;
+  --card: #FBFAF7;
+  --surface: #FBFAF7;
+  --surface-alt: #F6F4EE;
+  --ink: #1C1B19;
+  --muted: #5C5852;
+  --accent: #E0461D;
+  --accent-hover: #BF3814;
+  --accent-dark: #BF3814;
+  --accent-soft: #FCEEE9;
+  --accent-tint: #FCEEE9;
+  --signal: #FCEEE9;
+  --hairline: #DDD8CE;
+  --line: #DDD8CE;
+  --rule: #DDD8CE;
+  --success: #15803D;
+  --success-soft: #ECFDF3;
+  --danger: #B91C1C;
+  --danger-soft: #FEF2F2;
+
+  /* Typography & Motion */
+  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Selection & Focus Craft */
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+/* Base Surface Harmonization */
+html {
+  background-color: var(--paper);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Mandatory Tabular Numerals for every VND amount, table cell, invoice number & counter */
+table td,
+table th,
+.num,
+.right,
+.kpi-val,
+.kpi-value,
+.grand-number,
+.tier-rate,
+.amount,
+.money,
+.price,
+.counter,
+.stat-val,
+.total-val,
+code,
+pre,
+input[type="number"],
+input[inputmode="numeric"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kowalski Easing & Tactile Active Press */
+button,
+.btn,
+a.open,
+a.vsot-home,
+.preset-pill,
+.tab-btn,
+.a4-tab-btn,
+.filter-btn {
+  transition:
+    transform 140ms var(--ease-out-quint),
+    background-color 180ms var(--ease-out-quint),
+    border-color 180ms var(--ease-out-quint),
+    color 180ms var(--ease-out-quint);
+}
+
+button:active:not(:disabled),
+.btn:active:not(:disabled),
+a.open:active,
+a.vsot-home:active,
+.preset-pill:active,
+.tab-btn:active,
+.a4-tab-btn:active,
+.filter-btn:active {
+  transform: scale(0.98);
+}
+
+/* Unified Back-to-Hub Ledger Bar (footer / nav) */
+.vsot-home-wrap {
+  margin: 28px auto 24px !important;
+  padding: 16px 20px 0 !important;
+  max-width: 1460px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+}
+
+p.vsot-home-wrap > a.vsot-home {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: var(--ink) !important;
+  background: var(--card) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 4px !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  letter-spacing: 0.01em;
+}
+
+p.vsot-home-wrap > a.vsot-home:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* Responsive 390px Mobile Overflow Protection */
+@media screen and (max-width: 640px) {
+  body {
+    overflow-x: clip;
+  }
+
+  .container,
+  .workspace,
+  .wrap,
+  .header-inner,
+  .topbar-inner {
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .app-header,
+  .topbar,
+  .luxury-topbar,
+  .top-bar {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .header-inner,
+  .topbar-inner,
+  .header-actions,
+  .preset-strip,
+  .ledger-toolbar,
+  .a4-filter-bar,
+  .a4-mode-tabs,
+  .tab-btn-group {
+    flex-wrap: wrap !important;
+    min-width: 0;
+  }
+
+  .fleet-config-grid,
+  .quick-add-grid,
+  .settlement-grid,
+  .a4-head-grid,
+  .sig-3-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .card,
+  .panel,
+  .panel-card,
+  .control-card,
+  .ledger-card,
+  .side-box,
+  .a4-panel,
+  .a4-paper {
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  .a4-paper {
+    padding: 16px 14px !important;
+  }
+
+  .table-wrap,
+  .table-scroll,
+  .table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Guard */
+@media print {
+  .vsot-home-wrap {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1C1B19 !important;
+  }
+}

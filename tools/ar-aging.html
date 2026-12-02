@@ -898,9 +898,9 @@
 @font-face{font-family:'Work Sans';src:url(../assets/fonts/WorkSans-Bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap;}
 @font-face{font-family:'JetBrains Mono';src:url(../assets/fonts/JetBrainsMono-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap;}
 /* Paper workbench: shared visual system, embedded into each standalone file. */
-:root { --paper:#f7f7f2; --surface:#fff; --ink:#252722; --muted:#64685f; --rule:#dcded5; --accent:#aa460e; --signal:#fff3e9; }
+:root { --paper:#F1EFEA; --card:#FBFAF7; --surface:#FBFAF7; --ink:#1C1B19; --muted:#5C5852; --rule:#DDD8CE; --hairline:#DDD8CE; --accent:#E0461D; --accent-soft:#FCEEE9; --signal:#FCEEE9; --success:#15803D; --danger:#B91C1C; }
 html, body { background:var(--paper) !important; color:var(--ink) !important; font-family:'Work Sans' !important; font-size:14px; }
-body * { font-family:inherit !important; color:inherit !important; border-color:var(--rule) !important; box-shadow:none !important; text-shadow:none !important; background-image:none !important; text-transform:none !important; letter-spacing:normal !important; }
+body * { font-family:inherit !important; color:inherit !important; border-color:var(--rule) !important; box-shadow:none !important; text-shadow:none !important; background-image:none !important; text- letter-spacing:normal !important; }
 body :is(div,section,aside,header,span,th,td,label,p,strong,b,footer,a,button) { background-color:transparent !important; }
 body :is(input,select,textarea,button) { font-family:'Work Sans' !important; }
 body :is(.num,code,.qr-memo-tag,.kpi-val,.grand-number,.tier-rate,input[inputmode=numeric],input[type=number]) { font-family:'JetBrains Mono' !important; font-variant-numeric:tabular-nums; }
@@ -921,8 +921,8 @@ body :is(.field label,.preset-label,.kpi-label,.kpi-lbl) { font-size:12px; font-
 body :is(input,select,textarea) { background:var(--surface) !important; color:var(--ink) !important; border:1px solid var(--rule); border-radius:4px !important; font-size:13px; font-weight:400; accent-color:var(--accent) !important; }
 body .field :is(input,select) { min-height:38px; padding:8px 10px; }
 body :is(input,select,textarea,button,a):focus-visible { outline:2px solid var(--accent) !important; outline-offset:3px; }
-body :is(button,.btn,.btn-config-toggle,.btn-primary-print,.btn-zalo-copy,.btn-outline-soft) { background:var(--surface) !important; color:var(--ink) !important; border:1px solid var(--rule) !important; border-radius:4px; font-weight:700; font-size:12px; line-height:1.4; padding:8px 12px; transform:none !important; }
-body button:hover,body a.btn:hover { background:#f0f1eb !important; }
+body :is(button,.btn,.btn-config-toggle,.btn-primary-print,.btn-zalo-copy,.btn-outline-soft) { background:var(--surface) !important; color:var(--ink) !important; border:1px solid var(--rule) !important; border-radius:4px; font-weight:700; font-size:12px; line-height:1.4; padding:8px 12px;  }
+body button:hover,body a.btn:hover { background:#F6F4EE !important; }
 body :is(.btn-primary-print,#btnPrintA4,#btnPrintA4Top,#btnSimulateRealTx) { background:var(--accent) !important; color:#fff !important; border-color:var(--accent) !important; }
 body :is(.preset-btn,.preset-pill,.bucket-pill,.dep-tab,.a4-tab-btn,.zalo-tab) { border-radius:4px; font-size:12px; padding:7px 10px; }
 body :is(.preset-btn.active,.preset-pill.active,.bucket-pill.active,.dep-tab.active,.a4-tab-btn.active,.zalo-tab.active-l1,.zalo-tab.active-l2,.zalo-tab.active-l3) { background:#eaece4 !important; border-color:#7c8175 !important; color:var(--ink) !important; }
@@ -1056,6 +1056,8 @@ body.wholesale .brand-title::first-letter { text-transform:uppercase !important;
  body.clinic .a4-table :is(th,td) { padding:8px 4px; font-size:10px; }
 }
 </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/ledger-theme.css" />
 </head>
 <body class="ar">
 

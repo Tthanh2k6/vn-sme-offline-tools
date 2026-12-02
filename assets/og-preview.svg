@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="VN SME Offline Tools — 9 offline browser tools for Vietnamese small businesses">
+  <defs>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#DDD8CE"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm Paper Background -->
+  <rect width="1200" height="630" fill="#F1EFEA"/>
+  <rect width="1200" height="630" fill="url(#dotGrid)" opacity="0.55"/>
+
+  <!-- 24px Inset Hairline Frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="4" fill="#FBFAF7" stroke="#DDD8CE" stroke-width="1.5"/>
+
+  <!-- Top Spec Header Bar -->
+  <line x1="24" y1="88" x2="1176" y2="88" stroke="#DDD8CE" stroke-width="1"/>
+  <!-- Brand Mark -->
+  <g transform="translate(56, 40)">
+    <rect x="0" y="0" width="32" height="32" rx="5" fill="#F1EFEA" stroke="#1C1B19" stroke-width="1.5"/>
+    <path d="M0.75 5C0.75 2.65 2.65 0.75 5 0.75H27C29.35 0.75 31.25 2.65 31.25 5V10H0.75V5Z" fill="#E0461D"/>
+    <line x1="7" y1="16" x2="25" y2="16" stroke="#1C1B19" stroke-width="1.5"/>
+    <line x1="7" y1="21" x2="19" y2="21" stroke="#1C1B19" stroke-width="1.5"/>
+    <line x1="7" y1="26" x2="15" y2="26" stroke="#5C5852" stroke-width="1.5"/>
+  </g>
+  <text x="104" y="61" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="400" fill="#1C1B19" letter-spacing="0.06em">VN-SME-OFFLINE-TOOLS</text>
+  <text x="1144" y="61" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13" fill="#5C5852" letter-spacing="0.05em">09 BROWSER LEDGERS · 100% LOCAL · MIT</text>
+
+  <!-- Left Editorial Column -->
+  <g transform="translate(56, 146)">
+    <rect x="0" y="0" width="144" height="28" rx="3" fill="#FCEEE9" stroke="#E0461D" stroke-width="1"/>
+    <text x="72" y="19" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#E0461D" letter-spacing="0.06em">ZERO-SERVER SUITE</text>
+
+    <text x="0" y="92" font-family="'Work Sans', system-ui, sans-serif" font-size="52" font-weight="700" fill="#1C1B19" letter-spacing="-0.03em">Công cụ offline</text>
+    <text x="0" y="152" font-family="'Work Sans', system-ui, sans-serif" font-size="52" font-weight="700" fill="#1C1B19" letter-spacing="-0.03em">cho doanh nghiệp nhỏ</text>
+
+    <text x="0" y="206" font-family="'Work Sans', system-ui, sans-serif" font-size="20" fill="#5C5852">VietQR động, công nợ B2B, báo giá sỉ, giá vốn nhập khẩu,</text>
+    <text x="0" y="236" font-family="'Work Sans', system-ui, sans-serif" font-size="20" fill="#5C5852">hóa đơn XML và đối soát đội xe — chạy ngay trên trình duyệt.</text>
+
+    <!-- Bottom Metadata Strip -->
+    <g transform="translate(0, 310)">
+      <line x1="0" y1="0" x2="620" y2="0" stroke="#DDD8CE" stroke-width="1"/>
+      <text x="0" y="30" font-family="'JetBrains Mono', monospace" font-size="13" fill="#5C5852">HTML / CSS / JS THUẦN</text>
+      <circle cx="204" cy="25" r="3" fill="#E0461D"/>
+      <text x="220" y="30" font-family="'JetBrains Mono', monospace" font-size="13" fill="#5C5852">DỮ LIỆU NẰM TRÊN MÁY</text>
+      <circle cx="426" cy="25" r="3" fill="#15803D"/>
+      <text x="442" y="30" font-family="'JetBrains Mono', monospace" font-size="13" fill="#15803D">OFFLINE 100%</text>
+    </g>
+  </g>
+
+  <!-- Right Swiss 3x3 Exposed-Seam Hairline Grid Preview -->
+  <g transform="translate(744, 134)">
+    <rect x="0" y="0" width="400" height="400" fill="#DDD8CE"/>
+    <!-- Row 1 -->
+    <rect x="1" y="1" width="132" height="132" fill="#FBFAF7"/>
+    <text x="14" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#E0461D">01</text>
+    <text x="14" y="96" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">VietQR</text>
+    <text x="14" y="114" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">Thu ngân</text>
+
+    <rect x="134" y="1" width="132" height="132" fill="#FBFAF7"/>
+    <text x="147" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">02</text>
+    <text x="147" y="96" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">Công nợ</text>
+    <text x="147" y="114" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">AR Aging</text>
+
+    <rect x="267" y="1" width="132" height="132" fill="#FBFAF7"/>
+    <text x="280" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">03</text>
+    <text x="280" y="96" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">Báo giá sỉ</text>
+    <text x="280" y="114" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">Chiết khấu</text>
+
+    <!-- Row 2 -->
+    <rect x="1" y="134" width="132" height="132" fill="#FBFAF7"/>
+    <text x="14" y="159" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">04</text>
+    <text x="14" y="229" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">Hoa hồng</text>
+    <text x="14" y="247" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">Phòng khám</text>
+
+    <rect x="134" y="134" width="132" height="132" fill="#FCEEE9"/>
+    <text x="147" y="159" font-family="'JetBrains Mono', monospace" font-size="12" fill="#E0461D">05</text>
+    <text x="147" y="229" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">Giá vốn NK</text>
+    <text x="147" y="247" font-family="'JetBrains Mono', monospace" font-size="11" fill="#E0461D">TK 1562</text>
+
+    <rect x="267" y="134" width="132" height="132" fill="#FBFAF7"/>
+    <text x="280" y="159" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">06</text>
+    <text x="280" y="229" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">XML Thuế</text>
+    <text x="280" y="247" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">TMĐT</text>
+
+    <!-- Row 3 -->
+    <rect x="1" y="267" width="132" height="132" fill="#FBFAF7"/>
+    <text x="14" y="292" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">07</text>
+    <text x="14" y="362" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">Đội xe</text>
+    <text x="14" y="380" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">Dầu / VETC</text>
+
+    <rect x="134" y="267" width="132" height="132" fill="#FBFAF7"/>
+    <text x="147" y="292" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">08</text>
+    <text x="147" y="362" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">YEP QR</text>
+    <text x="147" y="380" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">Quay số</text>
+
+    <rect x="267" y="267" width="132" height="132" fill="#FBFAF7"/>
+    <text x="280" y="292" font-family="'JetBrains Mono', monospace" font-size="12" fill="#5C5852">09</text>
+    <text x="280" y="362" font-family="'Work Sans', sans-serif" font-size="14" font-weight="700" fill="#1C1B19">Nail Salon</text>
+    <text x="280" y="380" font-family="'JetBrains Mono', monospace" font-size="11" fill="#5C5852">Đặt lịch</text>
+  </g>
+</svg>

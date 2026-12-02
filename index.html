@@ -3,155 +3,932 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Công cụ offline cho doanh nghiệp nhỏ</title>
-<meta name="description" content="9 offline browser tools for Vietnamese small businesses. Runs in the browser, no server.">
+<title>Công cụ offline cho doanh nghiệp nhỏ — vn-sme-offline-tools</title>
+<meta name="description" content="9 công cụ offline chạy ngay trên trình duyệt cho doanh nghiệp nhỏ Việt Nam: VietQR động, công nợ B2B, báo giá sỉ, giá vốn nhập khẩu, hóa đơn XML và đối soát đội xe.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Công cụ offline cho doanh nghiệp nhỏ — vn-sme-offline-tools">
+<meta property="og:description" content="9 offline browser tools for Vietnamese small businesses. Zero server; all data stays on your device.">
+<meta property="og:image" content="assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Công cụ offline cho doanh nghiệp nhỏ — vn-sme-offline-tools">
+<meta name="twitter:description" content="9 offline browser tools for Vietnamese small businesses. Zero server; all data stays on your device.">
+<meta name="twitter:image" content="assets/og-preview.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/ledger-theme.css">
 <style>
-@font-face{font-family:'Work Sans';font-weight:400;src:url(assets/fonts/WorkSans-Regular.ttf) format('truetype');font-display:swap}
-@font-face{font-family:'Work Sans';font-weight:700;src:url(assets/fonts/WorkSans-Bold.ttf) format('truetype');font-display:swap}
-@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(assets/fonts/JetBrainsMono-Regular.ttf) format('truetype');font-display:swap}
-:root{--paper:#F1EFEA;--card:#FBFAF7;--ink:#1C1B19;--muted:#5E5A53;--line:#D9D5CC;--accent:#E0461D}
-*{box-sizing:border-box}
-html{background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
-.kicker{font:13px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--accent);margin:0 0 18px}
-h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em;max-width:18ch}
-.lead{max-width:62ch;color:var(--muted);margin:0 0 6px}
-.lead.en{font-size:15px}
-.notes{display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0;padding:0;list-style:none;font-size:14px}
-.notes li::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:8px;vertical-align:middle}
-main{padding:40px 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.shot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#E6E3DC}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .3s ease}
-.tool:hover .shot img{transform:scale(1.02)}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.num{font:12px/1 'JetBrains Mono',monospace;color:var(--muted);margin:0 0 10px}
-h2{font-size:19px;line-height:1.3;margin:0}
-.en{color:var(--muted);font-size:14px;margin:2px 0 10px}
-.desc{font-size:15px;margin:0 0 18px;flex:1}
-.open{align-self:flex-start;color:#fff;background:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:4px}
-.open:hover,.open:focus-visible{background:#B9370F}
-a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color:var(--muted)}
-footer a{color:var(--ink)}
-@media (max-width:520px){.wrap{padding:0 16px}header{padding:40px 0 28px}.grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.shot img{transition:none}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 var(--font-sans);
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Top Spec Strip */
+  .spec-bar {
+    border-bottom: 1px solid var(--hairline);
+    background: var(--card);
+  }
+  .spec-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    font: 12px/1.2 var(--font-mono);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    flex-wrap: wrap;
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .spec-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    flex-shrink: 0;
+  }
+
+  /* Editorial Hero */
+  header.hero {
+    padding: 48px 0 36px;
+    border-bottom: 1px solid var(--hairline);
+    background:
+      radial-gradient(circle, rgba(221, 216, 206, 0.7) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 32px;
+    align-items: end;
+  }
+  .kicker {
+    display: inline-block;
+    font: 12px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(224, 70, 29, 0.28);
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 0 0 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+    max-width: 17ch;
+    color: var(--ink);
+  }
+  .lead {
+    max-width: 60ch;
+    color: var(--muted);
+    margin: 0 0 8px;
+    font-size: 15.5px;
+  }
+  .lead.en {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+
+  /* Right Spec Ledger Card */
+  .hero-specs {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13px;
+  }
+  .spec-row:last-child { border-bottom: 0; }
+  .spec-key {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .spec-val {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-val.ok { color: var(--success); }
+
+  /* Filter & Search Toolbar */
+  .toolbar {
+    padding: 24px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-btn {
+    appearance: none;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 7px 12px;
+    font: 700 13px/1.2 var(--font-sans);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-btn:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-color: #C4BEB2;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .filter-count {
+    font: 11px/1 var(--font-mono);
+    opacity: 0.85;
+  }
+
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 34px 0 34px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    color: var(--ink);
+    font: 13.5px/1 var(--font-sans);
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 3px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.visible { display: inline-flex; }
+  .search-clear:hover { background: var(--surface-alt); color: var(--ink); }
+
+  .result-counter {
+    font: 12px/1 var(--font-mono);
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Swiss 1px Exposed-Seam Hairline Grid */
+  main { padding-bottom: 48px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+  }
+  .tool {
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    transition: background-color 180ms var(--ease-out-quint);
+  }
+  .tool:hover {
+    background: #FFFFFF;
+  }
+  .tool[hidden] { display: none; }
+
+  .tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .tool-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .num {
+    font: 12px/1 var(--font-mono);
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-tag {
+    font: 11px/1.2 var(--font-mono);
+    color: var(--muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--hairline);
+    padding: 3px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .tool-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .tool:hover .tool-icon { color: var(--accent); }
+
+  .shot-wrap {
+    padding: 14px 18px 0;
+  }
+  .shot {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    position: relative;
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    display: block;
+    transition: transform 280ms var(--ease-out-quint);
+  }
+  .tool:hover .shot img { transform: scale(1.025); }
+
+  .body {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  h2 {
+    font-size: 18px;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .en {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 4px 0 10px;
+  }
+  .desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0 0 18px;
+    flex: 1;
+  }
+  .tool-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+  }
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #FFFFFF;
+    background: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 4px;
+  }
+  .open:hover, .open:focus-visible { background: var(--accent-hover); }
+  .open svg {
+    transition: transform 180ms var(--ease-out-quint);
+  }
+  .open:hover svg { transform: translateX(3px); }
+
+  .file-slug {
+    font: 11px/1 var(--font-mono);
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Empty Search State */
+  .empty-state {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .empty-state.visible { display: block; }
+  .empty-state p { margin: 0 0 14px; color: var(--muted); }
+  .reset-btn {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font: 700 13px/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    background: var(--card);
+    padding: 22px 0 32px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--hairline); }
+  footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1020px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 14px; }
+    header.hero { padding: 32px 0 24px; }
+    .grid { grid-template-columns: 1fr; }
+    .search-wrap { max-width: 100%; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="kicker">vn-sme-offline-tools</p>
-    <h1>Công cụ offline cho doanh nghiệp nhỏ</h1>
-    <p class="lead">9 công cụ chạy ngay trong trình duyệt: thu ngân VietQR, công nợ, báo giá, đội xe, hóa đơn XML và một số mẫu khác. Không cần máy chủ, dữ liệu nằm trên máy của bạn.</p>
-    <p class="lead en">Offline browser tools for Vietnamese small businesses. No server; data stays on the device.</p>
-    <ul class="notes">
-      <li>HTML, CSS và JavaScript thuần</li>
-      <li>Mọi số liệu trong ví dụ là dữ liệu mẫu</li>
-      <li>Bản demo / mẫu, cần chỉnh trường theo từng doanh nghiệp</li>
-    </ul>
+
+<div class="spec-bar">
+  <div class="wrap spec-bar-inner">
+    <a class="brand-lockup" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="8" fill="#F1EFEA" stroke="#1C1B19" stroke-width="3"/>
+        <path d="M5.5 12C5.5 8.4 8.4 5.5 12 5.5H52C55.6 5.5 58.5 8.4 58.5 12V19H5.5V12Z" fill="#E0461D"/>
+        <line x1="14" y1="29" x2="50" y2="29" stroke="#1C1B19" stroke-width="3"/>
+        <line x1="14" y1="39" x2="38" y2="39" stroke="#1C1B19" stroke-width="3"/>
+        <line x1="14" y1="49" x2="30" y2="49" stroke="#5C5852" stroke-width="3"/>
+      </svg>
+      <span>VN-SME-OFFLINE-TOOLS</span>
+    </a>
+    <span class="spec-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>09 LEDGERS · ZERO SERVER · LOCAL STORAGE</span>
+    </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">OFFLINE WORKBENCH SUITE</p>
+      <h1>Công cụ offline cho doanh nghiệp nhỏ</h1>
+      <p class="lead">9 công cụ chạy trực tiếp trong trình duyệt: thu ngân VietQR, đối chiếu công nợ, báo giá sỉ, giá vốn nhập khẩu, hóa đơn XML và đối soát đội xe. Không cần máy chủ — dữ liệu nằm trọn trên máy của bạn.</p>
+      <p class="lead en">9 offline browser tools for Vietnamese small businesses. Pure HTML/CSS/JS; data stays on the device.</p>
+    </div>
+    <div class="hero-specs" aria-label="Thông số kỹ thuật">
+      <div class="spec-row">
+        <span class="spec-key">Kiến trúc</span>
+        <span class="spec-val">HTML · CSS · JS thuần</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Dữ liệu mẫu</span>
+        <span class="spec-val">Tải sẵn trong từng file</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Mạng &amp; Máy chủ</span>
+        <span class="spec-val ok">Không cần (Offline 100%)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Tùy biến</span>
+        <span class="spec-val">Chỉnh trực tiếp theo DN</span>
+      </div>
+    </div>
   </div>
 </header>
+
 <main>
-  <div class="wrap grid">
-    <article class="tool">
-      <a class="shot" href="tools/vietqr-cashier.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/vietqr-cashier.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">01</p>
-        <h2>VietQR động &amp; loa thu ngân</h2>
-        <p class="en">Dynamic VietQR cashier with payment voice alert</p>
-        <p class="desc">Tạo mã VietQR theo từng đơn ngay trong trình duyệt, đọc số tiền bằng giọng nói khi tiền về (cần tự nối webhook SePay/Casso, demo có nút mô phỏng) và ghi sổ đối soát kiểu S2e-HKD.</p>
-        <a class="open" href="tools/vietqr-cashier.html">Mở demo<span class="sr"> VietQR động &amp; loa thu ngân</span></a>
+  <div class="wrap">
+    <section class="toolbar" aria-label="Lọc và tìm kiếm công cụ">
+      <div class="filter-group" role="group" aria-label="Nhóm công cụ">
+        <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">
+          Tất cả <span class="filter-count">09</span>
+        </button>
+        <button type="button" class="filter-btn" data-cat="cash-ar" aria-pressed="false">
+          Thu ngân &amp; Công nợ <span class="filter-count">02</span>
+        </button>
+        <button type="button" class="filter-btn" data-cat="sales" aria-pressed="false">
+          Bán hàng &amp; Hoa hồng <span class="filter-count">02</span>
+        </button>
+        <button type="button" class="filter-btn" data-cat="ops-tax" aria-pressed="false">
+          Kế toán &amp; Vận tải <span class="filter-count">03</span>
+        </button>
+        <button type="button" class="filter-btn" data-cat="event-service" aria-pressed="false">
+          Sự kiện &amp; Dịch vụ <span class="filter-count">02</span>
+        </button>
       </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/ar-aging.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/ar-aging.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">02</p>
-        <h2>Thu hồi &amp; đối chiếu công nợ B2B</h2>
-        <p class="en">B2B receivables aging and reconciliation</p>
-        <p class="desc">Nhập CSV/TSV từ Excel hoặc MISA, chia tuổi nợ theo số ngày quá hạn, in biên bản đối chiếu A4 có VietQR và soạn tin nhắc nợ Zalo 3 cấp.</p>
-        <a class="open" href="tools/ar-aging.html">Mở demo<span class="sr"> Thu hồi &amp; đối chiếu công nợ B2B</span></a>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="toolSearch" class="search-input" type="search" placeholder="Tìm nhanh (VietQR, XML, VETC, hoa hồng...) [/]" aria-label="Tìm công cụ">
+          <button id="clearSearch" class="search-clear" type="button" aria-label="Xóa từ khóa">×</button>
+        </div>
+        <span id="resultCounter" class="result-counter" aria-live="polite">09 / 09</span>
       </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/wholesale-quote.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/wholesale-quote.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">03</p>
-        <h2>Báo giá sỉ &amp; quà tặng doanh nghiệp</h2>
-        <p class="en">Wholesale and corporate gift quote builder</p>
-        <p class="desc">Tính chiết khấu bậc thang theo tổng số lượng, tách VAT 8% và 10%, tạo QR đặt cọc và bản báo giá A4 để in.</p>
-        <a class="open" href="tools/wholesale-quote.html">Mở demo<span class="sr"> Báo giá sỉ &amp; quà tặng doanh nghiệp</span></a>
-      </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/clinic-commission.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/clinic-commission.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">04</p>
-        <h2>Hoa hồng &amp; trả góp phòng khám, học viện</h2>
-        <p class="en">Clinic and academy commission and installment tracker</p>
-        <p class="desc">Tính hoa hồng bác sĩ / tư vấn sau khi trừ phí labo và phí POS, theo dõi các đợt thu trả góp và in phiếu A4.</p>
-        <a class="open" href="tools/clinic-commission.html">Mở demo<span class="sr"> Hoa hồng &amp; trả góp phòng khám, học viện</span></a>
-      </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/landed-cost.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/landed-cost.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">05</p>
-        <h2>Giá vốn hàng nhập khẩu</h2>
-        <p class="en">Import landed cost and allocation</p>
-        <p class="desc">Phân bổ cước quốc tế, bảo hiểm, phí cảng và thuế vào từng dòng hàng để ra giá vốn nhập kho (TK 1562).</p>
-        <a class="open" href="tools/landed-cost.html">Mở demo<span class="sr"> Giá vốn hàng nhập khẩu</span></a>
-      </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/tax-xml-reconciler.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/tax-xml-reconciler.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">06</p>
-        <h2>Đối soát hóa đơn XML &amp; phí sàn TMĐT</h2>
-        <p class="en">E-invoice XML and marketplace fee reconciler</p>
-        <p class="desc">Đọc file hóa đơn điện tử .xml hoặc .zip, lọc hóa đơn trùng, cảnh báo MST sai chuẩn và đối soát tiền về từ Shopee / TikTok Shop.</p>
-        <a class="open" href="tools/tax-xml-reconciler.html">Mở demo<span class="sr"> Đối soát hóa đơn XML &amp; phí sàn TMĐT</span></a>
-      </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/fleet-reconciler.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/fleet-reconciler.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">07</p>
-        <h2>Đối soát đội xe</h2>
-        <p class="en">Fleet fuel, toll and driver pay reconciler</p>
-        <p class="desc">Nhập bảng kê chuyến từ Excel hoặc CSV, so dầu thực đổ với định mức, đối chiếu vé VETC và tính lương chuyến cho từng tài xế.</p>
-        <a class="open" href="tools/fleet-reconciler.html">Mở demo<span class="sr"> Đối soát đội xe</span></a>
-      </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/yep-lucky-draw.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/yep-lucky-draw.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">08</p>
-        <h2>Check-in QR &amp; quay số year-end party</h2>
-        <p class="en">Year-end party QR check-in and lucky draw</p>
-        <p class="desc">Cấp vé QR cho khách mời, check-in tại bàn đón, chặn quét trùng và quay số trên sân khấu bằng crypto.getRandomValues.</p>
-        <a class="open" href="tools/yep-lucky-draw.html">Mở demo<span class="sr"> Check-in QR &amp; quay số year-end party</span></a>
-      </div>
-    </article>
-    <article class="tool">
-      <a class="shot" href="tools/nail-salon-booking.html" tabindex="-1" aria-hidden="true"><img src="assets/screenshots/nail-salon-booking.png" alt="" loading="lazy" width="1280" height="800"></a>
-      <div class="body">
-        <p class="num">09</p>
-        <h2>Mẫu website tiệm nail (Mỹ / Úc)</h2>
-        <p class="en">Nail salon booking page template</p>
-        <p class="desc">Trang giới thiệu và đặt lịch cho tiệm nail người Việt ở nước ngoài; đổi tên, địa chỉ, giờ mở cửa và tiền tệ qua tham số URL.</p>
-        <a class="open" href="tools/nail-salon-booking.html">Mở demo<span class="sr"> Mẫu website tiệm nail (Mỹ / Úc)</span></a>
-      </div>
-    </article>
+    </section>
+
+    <div class="grid" id="toolGrid">
+      <!-- 01 -->
+      <article class="tool" data-cat="cash-ar" data-keywords="vietqr dynamic cashier thu ngan loa doc tien napas s2e hkd sepay casso">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">01</span>
+            <span class="cat-tag">Thu ngân</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/vietqr-cashier.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/vietqr-cashier.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>VietQR động &amp; loa thu ngân</h2>
+          <p class="en">Dynamic VietQR cashier with payment voice alert</p>
+          <p class="desc">Tạo mã VietQR theo từng đơn ngay trong trình duyệt, đọc số tiền bằng giọng nói khi tiền về (có nút mô phỏng, nối webhook SePay/Casso) và ghi sổ đối soát S2e-HKD.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/vietqr-cashier.html">
+              Mở công cụ<span class="sr"> VietQR động &amp; loa thu ngân</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">vietqr-cashier.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="tool" data-cat="cash-ar" data-keywords="cong no ar aging b2b thu hoi doi chieu misa excel csv tsv zalo a4">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">02</span>
+            <span class="cat-tag">Công nợ</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <path d="M4 20V4h16v16H4z"></path>
+              <path d="M8 16v-4M12 16V8M16 16v-6"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/ar-aging.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/ar-aging.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Thu hồi &amp; đối chiếu công nợ B2B</h2>
+          <p class="en">B2B receivables aging and reconciliation</p>
+          <p class="desc">Nhập CSV/TSV từ Excel hoặc MISA, chia tuổi nợ theo số ngày quá hạn, in biên bản đối chiếu A4 có VietQR và soạn tin nhắc nợ Zalo 3 cấp.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/ar-aging.html">
+              Mở công cụ<span class="sr"> Thu hồi &amp; đối chiếu công nợ B2B</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">ar-aging.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="tool" data-cat="sales" data-keywords="bao gia si wholesale quote chiet khau bac thang qua tang vat 8 10 dat coc a4">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">03</span>
+            <span class="cat-tag">Bán hàng</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"></path>
+              <path d="M9 8h6M9 12h6M9 16h3"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/wholesale-quote.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/wholesale-quote.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Báo giá sỉ &amp; quà tặng doanh nghiệp</h2>
+          <p class="en">Wholesale and corporate gift quote builder</p>
+          <p class="desc">Tính chiết khấu bậc thang theo tổng số lượng, tách VAT 8% và 10%, tạo QR đặt cọc và xuất bản báo giá A4 sẵn sàng in.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/wholesale-quote.html">
+              Mở công cụ<span class="sr"> Báo giá sỉ &amp; quà tặng doanh nghiệp</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">wholesale-quote.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="tool" data-cat="sales" data-keywords="hoa hong phong kham hoc vien clinic commission tra gop bac si tu van labo pos a4">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">04</span>
+            <span class="cat-tag">Hoa hồng</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v8M8 12h8"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/clinic-commission.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/clinic-commission.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Hoa hồng &amp; trả góp phòng khám, học viện</h2>
+          <p class="en">Clinic and academy commission and installment tracker</p>
+          <p class="desc">Tính hoa hồng bác sĩ / tư vấn sau khi trừ phí labo và phí POS, theo dõi các đợt thu trả góp và in phiếu quyết toán A4.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/clinic-commission.html">
+              Mở công cụ<span class="sr"> Hoa hồng &amp; trả góp phòng khám, học viện</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">clinic-commission.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="tool" data-cat="ops-tax" data-keywords="gia von nhap khau landed cost phan bo cuoc quoc te bao hiem phi cang thue tk 1562">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">05</span>
+            <span class="cat-tag">Nhập khẩu</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/landed-cost.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/landed-cost.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Giá vốn hàng nhập khẩu</h2>
+          <p class="en">Import landed cost and allocation</p>
+          <p class="desc">Phân bổ cước quốc tế, bảo hiểm, phí cảng và thuế vào từng dòng hàng để tính giá vốn nhập kho (TK 1562) minh bạch.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/landed-cost.html">
+              Mở công cụ<span class="sr"> Giá vốn hàng nhập khẩu</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">landed-cost.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="tool" data-cat="ops-tax" data-keywords="doi soat hoa don xml zip thue phi san tmdt shopee tiktok mst trung">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">06</span>
+            <span class="cat-tag">Thuế &amp; TMĐT</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <path d="M14 3H6v18h12V7l-4-4z"></path>
+              <path d="M14 3v4h4M9 13l-1.5 1.5L9 16M15 13l1.5 1.5L15 16M12.5 12l-1 5"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/tax-xml-reconciler.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/tax-xml-reconciler.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Đối soát hóa đơn XML &amp; phí sàn TMĐT</h2>
+          <p class="en">E-invoice XML and marketplace fee reconciler</p>
+          <p class="desc">Đọc file hóa đơn điện tử .xml hoặc .zip, lọc hóa đơn trùng, cảnh báo MST sai chuẩn và đối soát tiền về từ Shopee / TikTok Shop.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/tax-xml-reconciler.html">
+              Mở công cụ<span class="sr"> Đối soát hóa đơn XML &amp; phí sàn TMĐT</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">tax-xml-reconciler.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="tool" data-cat="ops-tax" data-keywords="doi soat doi xe fleet reconciler dau do dinh muc vetc phi tram luong chuyen tai xe">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">07</span>
+            <span class="cat-tag">Vận tải</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <path d="M3 6h12v10H3V6zM15 10h4l2 3v3h-6v-6z"></path>
+              <circle cx="7" cy="18" r="2"></circle>
+              <circle cx="18" cy="18" r="2"></circle>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/fleet-reconciler.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/fleet-reconciler.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Đối soát đội xe</h2>
+          <p class="en">Fleet fuel, toll and driver pay reconciler</p>
+          <p class="desc">Nhập bảng kê chuyến từ Excel hoặc CSV, so dầu thực đổ với định mức, đối chiếu vé VETC và tính lương chuyến cho từng tài xế.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/fleet-reconciler.html">
+              Mở công cụ<span class="sr"> Đối soát đội xe</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">fleet-reconciler.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 -->
+      <article class="tool" data-cat="event-service" data-keywords="check in qr quay so year end party yep lucky draw gala ve moi crypto">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">08</span>
+            <span class="cat-tag">Sự kiện</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V7z"></path>
+              <path d="M12 7v12"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/yep-lucky-draw.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/yep-lucky-draw.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Check-in QR &amp; quay số year-end party</h2>
+          <p class="en">Year-end party QR check-in and lucky draw</p>
+          <p class="desc">Cấp vé QR cho khách mời, check-in tại bàn đón, chặn quét trùng và quay số trên sân khấu bằng crypto.getRandomValues.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/yep-lucky-draw.html">
+              Mở công cụ<span class="sr"> Check-in QR &amp; quay số year-end party</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">yep-lucky-draw.html</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 -->
+      <article class="tool" data-cat="event-service" data-keywords="tiem nail salon booking dat lich website my uc gift card">
+        <div class="tool-top">
+          <div class="tool-meta">
+            <span class="num">09</span>
+            <span class="cat-tag">Dịch vụ</span>
+          </div>
+          <span class="tool-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <rect x="3" y="5" width="18" height="16"></rect>
+              <path d="M3 10h18M8 3v4M16 3v4M8 15h3"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="shot-wrap">
+          <a class="shot" href="tools/nail-salon-booking.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/screenshots/nail-salon-booking.png" alt="" width="1280" height="800">
+          </a>
+        </div>
+        <div class="body">
+          <h2>Mẫu website tiệm nail (Mỹ / Úc)</h2>
+          <p class="en">Nail salon booking page template</p>
+          <p class="desc">Trang giới thiệu và đặt lịch cho tiệm nail người Việt ở nước ngoài; đổi tên, địa chỉ, giờ mở cửa và tiền tệ qua tham số URL.</p>
+          <div class="tool-foot">
+            <a class="open" href="tools/nail-salon-booking.html">
+              Mở công cụ<span class="sr"> Mẫu website tiệm nail (Mỹ / Úc)</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="file-slug">nail-salon-booking.html</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <p>Không tìm thấy công cụ khớp với bộ lọc hiện tại.</p>
+      <button type="button" class="reset-btn" id="resetFilters">Hiển thị lại tất cả 09 công cụ</button>
+    </div>
   </div>
 </main>
+
 <footer>
-  <div class="wrap">Trung Thanh Tran · MIT License · <a href="https://github.com/Tthanh2k6/vn-sme-offline-tools">Mã nguồn</a></div>
+  <div class="wrap footer-inner">
+    <span>Trung Thanh Tran · MIT License · Warm Paper Ledger</span>
+    <a href="https://github.com/Tthanh2k6/vn-sme-offline-tools">Mã nguồn GitHub →</a>
+  </div>
 </footer>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .tool'));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var searchInput = document.getElementById('toolSearch');
+  var clearBtn = document.getElementById('clearSearch');
+  var counterEl = document.getElementById('resultCounter');
+  var emptyEl = document.getElementById('emptyState');
+  var resetBtn = document.getElementById('resetFilters');
+  var gridEl = document.getElementById('toolGrid');
+
+  var activeCat = 'all';
+
+  function fold(str) {
+    return (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd');
+  }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function applyFilter() {
+    var q = fold(searchInput.value.trim());
+    var visible = 0;
+
+    cards.forEach(function (card) {
+      var matchCat = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+      var hay = fold(card.textContent + ' ' + (card.getAttribute('data-keywords') || ''));
+      var matchQuery = !q || hay.indexOf(q) !== -1;
+      var show = matchCat && matchQuery;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    counterEl.textContent = pad2(visible) + ' / ' + pad2(cards.length);
+    clearBtn.classList.toggle('visible', searchInput.value.length > 0);
+    emptyEl.classList.toggle('visible', visible === 0);
+    gridEl.style.display = visible === 0 ? 'none' : '';
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.getAttribute('data-cat') || 'all';
+      filterBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+
+  clearBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    searchInput.focus();
+    applyFilter();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    activeCat = 'all';
+    searchInput.value = '';
+    filterBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === 'all' ? 'true' : 'false');
+    });
+    applyFilter();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      applyFilter();
+      searchInput.blur();
+    }
+  });
+})();
+</script>
 </body>
 </html>
