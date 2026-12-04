@@ -1916,6 +1916,15 @@ body.wholesale .brand-title::first-letter { text-transform:uppercase !important;
         return Math.round(Number(n) || 0).toLocaleString('vi-VN');
       }
 
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function parseVndInput(raw) {
         const digits = String(raw || '').replace(/\D/g, '');
         return digits ? parseInt(digits, 10) : 0;
@@ -2045,11 +2054,11 @@ body.wholesale .brand-title::first-letter { text-transform:uppercase !important;
 
           return (
             '<tr class="' + rowClass + '">' +
-              '<td class="num">' + item.time.slice(11) + '</td>' +
-              '<td><strong class="num">' + item.orderCode + '</strong></td>' +
+              '<td class="num">' + escapeHtml(String(item.time || '').slice(11)) + '</td>' +
+              '<td><strong class="num">' + escapeHtml(item.orderCode) + '</strong></td>' +
               '<td class="num" style="font-weight:800;color:' + (item.status === 'CONFIRMED' ? '#047857' : '#DC2626') + ';">+' + formatVnd(item.amount) + ' đ</td>' +
-              '<td class="num" style="font-family:monospace;font-size:12px;">' + item.ref + '</td>' +
-              '<td>' + item.bank + '</td>' +
+              '<td class="num" style="font-family:monospace;font-size:12px;">' + escapeHtml(item.ref) + '</td>' +
+              '<td>' + escapeHtml(item.bank) + '</td>' +
               '<td>' + badgeHtml + '</td>' +
             '</tr>'
           );

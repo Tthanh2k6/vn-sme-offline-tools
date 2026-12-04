@@ -1773,6 +1773,15 @@ body.wholesale .brand-title::first-letter { text-transform:uppercase !important;
         return Math.round(Number(n) || 0).toLocaleString('vi-VN') + ' đ';
       }
 
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function formatDateVi(isoStr) {
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
         if (!m) return isoStr || '--';
@@ -1970,10 +1979,10 @@ body.wholesale .brand-title::first-letter { text-transform:uppercase !important;
           const tr = document.createElement('tr');
           if (c.code === selectedCustomerCode) tr.className = 'selected';
           tr.innerHTML =
-            '<td style="font-weight:800; color:var(--navy-900);">' + c.code + '</td>' +
-            '<td><div style="font-weight:700;">' + c.name + '</div><div style="font-size:10.5px; color:var(--slate-500);">MST: ' + c.mst + ' • Zalo: ' + (c.phone || '--') + '</div></td>' +
+            '<td style="font-weight:800; color:var(--navy-900);">' + escapeHtml(c.code) + '</td>' +
+            '<td><div style="font-weight:700;">' + escapeHtml(c.name) + '</div><div style="font-size:10.5px; color:var(--slate-500);">MST: ' + escapeHtml(c.mst) + ' • Zalo: ' + escapeHtml(c.phone || '--') + '</div></td>' +
             '<td style="text-align:center; font-weight:700;">' + c.invoices.length + '</td>' +
-            '<td><span class="age-badge ' + c.bucket.cls + '">' + c.bucket.label + '</span></td>' +
+            '<td><span class="age-badge ' + escapeHtml(c.bucket.cls) + '">' + escapeHtml(c.bucket.label) + '</span></td>' +
             '<td class="num">' + formatVnd(c.grandSum) + '</td>';
           tr.addEventListener('click', function () {
             selectedCustomerCode = c.code;
@@ -2038,8 +2047,8 @@ body.wholesale .brand-title::first-letter { text-transform:uppercase !important;
           const ageTxt = inv.overdue > 0 ? ('Quá hạn ' + inv.overdue + ' ngày') : (inv.overdue === 0 ? 'Đến hạn hôm nay' : ('Còn ' + Math.abs(inv.overdue) + ' ngày'));
           tr.innerHTML =
             '<td style="text-align:center;">' + (idx + 1) + '</td>' +
-            '<td style="font-weight:700;">' + inv.invNo + '</td>' +
-            '<td style="text-align:center;">' + formatDateVi(inv.dueDate) + '</td>' +
+            '<td style="font-weight:700;">' + escapeHtml(inv.invNo) + '</td>' +
+            '<td style="text-align:center;">' + escapeHtml(formatDateVi(inv.dueDate)) + '</td>' +
             '<td style="text-align:center; font-weight:700; color:' + (inv.overdue > 15 ? '#B91C1C' : (inv.overdue > 0 ? '#B45309' : '#047857')) + ';">' + ageTxt + '</td>' +
             '<td class="num">' + formatVnd(inv.origAmt) + '</td>' +
             '<td class="num">' + formatVnd(inv.paidAmt) + '</td>' +

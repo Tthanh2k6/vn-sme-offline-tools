@@ -938,7 +938,20 @@
       if (upper === "AUD" || upper === "A$") return { symbol: "A$", tier: "usd", region: "au" };
       if (upper === "CAD" || upper === "C$") return { symbol: "C$", tier: "usd", region: "ca" };
       if (upper === "USD" || rawCurr === "$") return { symbol: "$", tier: "usd", region: "us" };
-      return { symbol: rawCurr, tier: "usd", region: "us" };
+      // Whitelist only: unknown values fall back to "$" so URL input never reaches innerHTML.
+      return { symbol: "$", tier: "usd", region: "us" };
+    }
+
+    function sanitizePosUrl(rawUrl) {
+      const value = String(rawUrl || "").trim();
+      if (!value || /[\s\u0000-\u001f]/.test(value)) return "";
+      try {
+        const parsed = new URL(value);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+        return parsed.href;
+      } catch (_) {
+        return "";
+      }
     }
 
     function parseSalonConfig() {
@@ -952,7 +965,7 @@
       const city = (merged.get("city") || "Springfield").trim();
       const addr = (merged.get("addr") || "123 Main St, Springfield, ST 00000").trim();
       const phone = (merged.get("phone") || "(555) 010-0100").trim();
-      const posUrl = (merged.get("pos") || "").trim();
+      const posUrl = sanitizePosUrl(merged.get("pos"));
       const hours = (merged.get("hours") || "Mon–Sat: 9:30 AM – 7:00 PM • Sun: 11:00 AM – 5:00 PM").trim();
       const season = (merged.get("season") || "").toLowerCase();
       const currMeta = resolveCurrency(merged.get("curr") || "$");
