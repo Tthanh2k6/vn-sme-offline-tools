@@ -1,79 +1,56 @@
-<!-- Skills applied: frontend-anti-slop-and-high-craft-2026, frontend-design, web-design-guidelines -->
+<!-- Skills applied: frontend-design, web-design-guidelines, ui-anti-slop, type-color-craft -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hệ thống đối soát sao kê ngân hàng (MB, VCB, TCB, ACB) với đơn hàng và công nợ Zalo ngay trên Google Sheets. Tự động khớp mã đơn, SĐT, hoặc số tiền ± ngày.">
-  <meta name="theme-color" content="#F5F7FA">
+  <meta name="description" content="Công cụ đối soát sao kê ngân hàng (MB, VCB, TCB, ACB) với đơn hàng Zalo trên Google Sheets Apps Script — chạy thử trực tiếp từng bước.">
+  <meta name="theme-color" content="#F8FAFC">
   <meta property="og:title" content="Đối Soát Sao Kê Ngân Hàng ↔ Đơn Hàng Zalo (Google Sheets)">
-  <meta property="og:description" content="Tự động khớp mã đơn, SĐT và tiền ± ngày cho MB, VCB, TCB, ACB ngay trên Google Sheets. Tách rõ lệch tiền, chuyển trùng và công nợ còn thu.">
+  <meta property="og:description" content="Tự động khớp mã đơn, SĐT và tiền ± ngày cho MB, VCB, TCB, ACB ngay trên Google Sheets.">
   <meta property="og:image" content="og-preview.svg">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Sổ Cái Đối Soát Sao Kê Ngân Hàng ↔ Đơn Hàng Zalo (Google Sheets)</title>
+  <title>Đối Soát Sao Kê Zalo ↔ Google Sheets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Tactile Industrial Operations Console Palette */
-      --bg-canvas: #F5F7FA;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F8FAFC;
-      --bg-inset: #EFF3F8;
-
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
       --ink: #0F172A;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #475569;
-
-      --hairline: #DCE2EC;
-      --border-line: #DCE2EC;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border: #E2E8F0;
       --border-strong: #CBD5E1;
 
-      /* Domain Signal Tokens */
-      --zalo-cobalt: #1D4ED8;
-      --zalo-cobalt-hover: #1E40AF;
-      --zalo-cobalt-soft: #EFF6FF;
-      --zalo-cobalt-border: #BFDBFE;
+      --primary: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
 
-      --sheets-green: #15803D;
-      --sheets-green-soft: #F0FDF4;
-      --sheets-green-border: #BBF7D0;
+      --green: #15803D;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
 
-      --mismatch-red: #DC2626;
-      --mismatch-red-soft: #FEF2F2;
-      --mismatch-red-border: #FECACA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
 
-      /* Accounting Stamp Status Tokens */
-      --match-bg: #F0FDF4;
-      --match-text: #15803D;
-      --match-border: #BBF7D0;
+      --orange: #C2410C;
+      --orange-soft: #FFF7ED;
+      --orange-border: #FED7AA;
 
-      --warn-bg: #FFFBEB;
-      --warn-text: #B45309;
-      --warn-border: #FDE68A;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
 
-      --dup-bg: #FFF7ED;
-      --dup-text: #C2410C;
-      --dup-border: #FED7AA;
-
-      --unmatch-bg: #FEF2F2;
-      --unmatch-text: #DC2626;
-      --unmatch-border: #FECACA;
-
-      /* Bank Badges */
-      --bank-mb: #1D4ED8;
-      --bank-vcb: #15803D;
-      --bank-tcb: #DC2626;
-      --bank-acb: #0369A1;
-
-      /* High-Craft Motion Curves (Kowalski / Freiberg) */
-      --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --radius-sm: 4px;
-      --radius-md: 6px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -82,997 +59,1005 @@
       padding: 0;
     }
 
-    ::selection {
-      background: var(--zalo-cobalt);
-      color: #FFFFFF;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
-
     body {
-      font-family: 'IBM Plex Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.6;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono,
-    .tabular,
-    .kpi-value,
-    .kpi-sub,
-    .count-num,
-    .price-tag strong,
-    #orderStatsBadge,
-    table td.mono,
-    table td[class*="text-right"] {
-      font-family: 'JetBrains Mono', monospace;
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1;
     }
 
-    /* Top Operations Console Header */
+    /* Top Bar */
     .topbar {
-      background-color: var(--bg-surface);
-      color: var(--ink);
-      border-top: 3px solid var(--zalo-cobalt);
-      border-bottom: 1px solid var(--hairline);
-      padding: 0.9rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.875rem;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 0.875rem;
-      min-width: 0;
+      gap: 12px;
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
+    .brand-icon {
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
-      display: block;
     }
 
-    .brand-title {
-      min-width: 0;
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
     }
 
-    .brand-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+    .brand-tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--zalo-cobalt);
-      margin-bottom: 0.15rem;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      vertical-align: middle;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--sheets-green);
-      flex-shrink: 0;
-    }
-
-    .brand-title h1 {
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .brand-title p {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-top: 0.15rem;
-    }
-
-    .price-tag {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--hairline);
-      padding: 0.5rem 0.85rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      display: inline-flex;
+    .topbar-actions {
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 10px;
     }
 
-    .price-tag strong {
-      color: var(--sheets-green);
-      font-weight: 700;
-    }
-
-    /* Main Workspace Container */
-    .workspace {
-      max-width: 1440px;
+    /* Main Container */
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 1.15rem 1.25rem 2.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      padding: 28px 24px 56px;
     }
 
-    /* Pipeline Schematic Strip (Inline SVG) */
-    .pipeline-panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
     }
 
-    .pipeline-header {
-      padding: 0.6rem 1rem;
-      background-color: var(--bg-subtle);
-      border-bottom: 1px solid var(--hairline);
+    .step-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      gap: 14px;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
     }
 
-    .pipeline-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+    .step-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .step-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.08);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
+      font-size: 13px;
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pipeline-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pipeline-canvas {
-      padding: 0.9rem 1rem;
-      background-color: var(--bg-surface);
-      background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
-      background-size: 20px 20px;
-      position: relative;
-    }
-
-    .pipeline-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 138px;
-    }
-
-    .flow-line {
-      stroke-dasharray: 6 5;
-      animation: flowPacket 1.6s linear infinite;
-    }
-
-    @keyframes flowPacket {
-      from { stroke-dashoffset: 22; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    /* Control Deck */
-    .control-deck {
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .control-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .btn {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      font-family: inherit;
-      font-size: 0.83rem;
+      flex-shrink: 0;
+    }
+
+    .step-btn.active .step-num {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .step-btn.done .step-num {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .step-info {
+      min-width: 0;
+    }
+
+    .step-title {
+      font-size: 14px;
       font-weight: 600;
-      padding: 0.55rem 0.9rem;
+      color: var(--ink);
+      display: block;
+    }
+
+    .step-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Step Panels */
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h1, .section-head h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-body {
+      padding: 20px 24px;
+    }
+
+    .card-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      transition:
-        background-color 150ms var(--ease-out-quint),
-        border-color 150ms var(--ease-out-quint),
-        color 150ms var(--ease-out-quint),
-        transform 130ms var(--ease-out-quint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
+      white-space: nowrap;
     }
 
-    .btn:active,
-    .filter-tab:active {
-      transform: scale(0.98);
-    }
-
-    .btn:focus-visible,
-    .filter-tab:focus-visible,
-    .input-control:focus-visible,
-    .search-box input:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--zalo-cobalt);
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
 
     .btn-primary {
-      background-color: var(--zalo-cobalt);
+      background: var(--primary);
       color: #FFFFFF;
-      border-color: var(--zalo-cobalt);
     }
 
     .btn-primary:hover {
-      background-color: var(--zalo-cobalt-hover);
-      border-color: var(--zalo-cobalt-hover);
+      background: var(--primary-hover);
     }
 
     .btn-secondary {
-      background-color: var(--bg-surface);
+      background: var(--surface);
       color: var(--ink);
       border-color: var(--border-strong);
     }
 
     .btn-secondary:hover {
-      background-color: var(--bg-subtle);
-      border-color: var(--ink);
+      background: var(--surface-soft);
     }
 
-    .btn svg {
-      flex-shrink: 0;
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 12px;
     }
 
-    .control-options {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.85rem;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .option-group {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .input-control {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0.42rem 0.6rem;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-surface);
+    .btn-ghost:hover {
+      background: var(--surface-soft);
       color: var(--ink);
-      transition: border-color 150ms var(--ease-out-quint);
     }
 
-    .input-control:hover {
-      border-color: var(--ink);
+    .btn-lg {
+      padding: 11px 22px;
+      font-size: 14px;
     }
 
-    /* CSV Paste Drawer */
-    .csv-drawer {
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-top: 2px solid var(--zalo-cobalt);
-      border-radius: var(--radius-sm);
-      padding: 1rem;
-      display: none;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .csv-drawer.open {
-      display: flex;
-    }
-
-    .csv-grid {
+    /* Forms */
+    .quick-form {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: 110px 1.3fr 130px 130px auto;
+      gap: 10px;
+      align-items: end;
     }
 
-    .csv-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      min-width: 0;
+    .quick-form-tx {
+      display: grid;
+      grid-template-columns: 105px 140px 1fr auto;
+      gap: 10px;
+      align-items: end;
     }
 
-    .csv-box label {
-      font-size: 0.8rem;
+    .field label {
+      display: block;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.35rem;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
     }
 
-    .csv-box label span {
-      font-weight: 400;
-      color: var(--text-secondary);
-      font-size: 0.74rem;
-    }
-
-    .csv-box textarea {
+    .input {
       width: 100%;
-      min-height: 168px;
-      padding: 0.7rem;
+      height: 38px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.76rem;
-      line-height: 1.48;
-      color: var(--ink);
-      background-color: var(--bg-subtle);
-      resize: vertical;
+      transition: border-color 0.15s;
     }
 
-    /* Swiss Exposed-Seam 1px Hairline KPI Grid */
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .dropzone-text span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .dropzone-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Collapsible Paste Box */
+    .paste-box {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .paste-box.open {
+      display: block;
+    }
+
+    .paste-box textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    /* KPI Grid (3 spacious cards) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1px;
-      background-color: var(--hairline);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     .kpi-card {
-      background: var(--bg-surface);
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      position: relative;
-      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
     }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background-color: var(--border-strong);
-    }
-
-    .kpi-card.kpi-match::before { background-color: var(--sheets-green); }
-    .kpi-card.kpi-warn::before { background-color: var(--warn-text); }
-    .kpi-card.kpi-dup::before { background-color: var(--dup-text); }
-    .kpi-card.kpi-unmatch::before { background-color: var(--mismatch-red); }
-    .kpi-card.kpi-debt::before { background-color: var(--zalo-cobalt); }
 
     .kpi-label {
-      font-size: 0.72rem;
+      font-size: 12.5px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
+      color: var(--ink-muted);
+      display: block;
     }
 
     .kpi-value {
-      font-size: 1.35rem;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-top: 0.1rem;
+      margin: 6px 0 4px;
+      display: block;
     }
-
-    .kpi-card.kpi-match .kpi-value { color: var(--sheets-green); }
-    .kpi-card.kpi-unmatch .kpi-value { color: var(--mismatch-red); }
-    .kpi-card.kpi-debt .kpi-value { color: var(--zalo-cobalt); }
 
     .kpi-sub {
-      font-size: 0.74rem;
-      color: var(--text-secondary);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: block;
     }
 
-    /* Filter Bar & Search */
-    .filter-bar {
+    .kpi-green .kpi-value { color: var(--green); }
+    .kpi-amber .kpi-value { color: var(--amber); }
+    .kpi-blue .kpi-value { color: var(--primary); }
+
+    /* Sub-tabs & Filters */
+    .toolbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      padding: 0.65rem 0.85rem;
-    }
-
-    .filter-tabs {
-      display: flex;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
     }
 
-    .filter-tab {
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
-      padding: 0.42rem 0.7rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--hairline);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: inline-flex;
+    .pill-group {
+      display: flex;
       align-items: center;
-      gap: 0.35rem;
-      transition:
-        background-color 150ms var(--ease-out-quint),
-        border-color 150ms var(--ease-out-quint),
-        color 150ms var(--ease-out-quint),
-        transform 130ms var(--ease-out-quint);
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .filter-tab:hover {
-      border-color: var(--ink);
+    .pill {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
       color: var(--ink);
     }
 
-    .filter-tab.active {
+    .pill.active {
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
     }
 
-    .count-num {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .view-switcher {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 18px;
     }
 
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
-    }
-
-    .search-box label {
-      font-size: 0.78rem;
+    .view-tab {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
     }
 
-    .search-box input {
-      width: 260px;
-      max-width: 100%;
-      padding: 0.44rem 0.7rem;
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input {
+      width: 240px;
+      height: 36px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.81rem;
-      background-color: var(--bg-surface);
-      color: var(--ink);
-      transition: border-color 150ms var(--ease-out-quint);
+      background: var(--bg);
     }
 
-    .search-box input:hover {
-      border-color: var(--ink);
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
     }
 
-    /* Dual-Pane Ledger Layout with 1px Exposed Seam */
-    .ledger-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      gap: 1px;
-      background-color: var(--hairline);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      align-items: stretch;
-    }
-
-    .panel {
-      background: var(--bg-surface);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .panel-header {
-      background: var(--bg-subtle);
-      padding: 0.72rem 0.95rem;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .panel-header h2 {
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .sheet-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.14rem 0.45rem;
-      border-radius: 3px;
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      color: var(--text-secondary);
-    }
-
-    .panel-hint {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-    }
-
-    .table-scroll {
+    /* Breathable Tables */
+    .table-wrap {
+      width: 100%;
       overflow-x: auto;
-      max-height: 620px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
-      text-align: left;
     }
 
     thead th {
-      position: sticky;
-      top: 0;
-      background: var(--bg-inset);
-      color: var(--ink);
-      font-weight: 700;
-      padding: 0.6rem 0.7rem;
-      font-size: 0.71rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 12px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
-      border-bottom: 1px solid var(--hairline);
-      z-index: 2;
-    }
-
-    tbody tr {
-      border-bottom: 1px solid var(--hairline);
-      cursor: pointer;
-      transition: background-color 140ms var(--ease-out-quint);
     }
 
     tbody td {
-      padding: 0.62rem 0.7rem;
-      vertical-align: top;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--ink);
     }
 
-    /* Row Status Highlighting */
-    tr.row-KHOP_DU { background-color: #FAFFFC; }
-    tr.row-THANH_TOAN_MOT_PHAN,
-    tr.row-THUA_TIEN { background-color: #FFFDF6; }
-    tr.row-TRUNG_GIAO_DICH { background-color: #FFFBF7; }
-    tr.row-CHUA_KHOP { background-color: #FFF9F9; }
-
-    tbody tr:hover {
-      background-color: var(--bg-subtle);
+    tbody tr:last-child td {
+      border-bottom: none;
     }
 
-    tbody tr.linked-highlight {
-      outline: 2px solid var(--zalo-cobalt);
-      outline-offset: -2px;
-      background-color: var(--zalo-cobalt-soft) !important;
+    tbody tr.clickable {
+      cursor: pointer;
+      transition: background 0.12s;
     }
 
-    /* Accounting Status Stamps */
-    .stamp {
+    tbody tr.clickable:hover {
+      background: var(--bg);
+    }
+
+    tbody tr.selected {
+      background: var(--primary-soft);
+    }
+
+    .text-right { text-align: right; }
+
+    .cell-main {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .cell-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Badges */
+    .bank-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .bank-MB { background: #1D4ED8; }
+    .bank-VCB { background: #15803D; }
+    .bank-TCB { background: #DC2626; }
+    .bank-ACB { background: #0369A1; }
+    .bank-OTHER { background: #475569; }
+
+    .status-badge {
       display: inline-flex;
       align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.18rem 0.48rem;
-      border-radius: 3px;
-      border: 1px solid transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
 
-    .stamp-KHOP_DU,
-    .stamp-DA_THANH_TOAN {
-      background-color: var(--match-bg);
-      color: var(--match-text);
-      border-color: var(--match-border);
+    .st-KHOP_DU, .st-DA_THANH_TOAN {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
     }
 
-    .stamp-THANH_TOAN_MOT_PHAN,
-    .stamp-THUA_TIEN {
-      background-color: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
+    .st-THANH_TOAN_MOT_PHAN, .st-THUA_TIEN {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
     }
 
-    .stamp-TRUNG_GIAO_DICH {
-      background-color: var(--dup-bg);
-      color: var(--dup-text);
-      border-color: var(--dup-border);
+    .st-TRUNG_GIAO_DICH {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border-color: var(--orange-border);
     }
 
-    .stamp-CHUA_KHOP,
-    .stamp-CHUA_THANH_TOAN {
-      background-color: var(--unmatch-bg);
-      color: var(--unmatch-text);
-      border-color: var(--unmatch-border);
+    .st-CHUA_KHOP, .st-CHUA_THANH_TOAN {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red-border);
     }
 
-    /* Bank Pill */
-    .bank-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 0.14rem 0.42rem;
-      border-radius: 3px;
-      color: #FFFFFF;
-      text-align: center;
-      min-width: 2.5rem;
+    /* Inspector Drawer (when clicking a row) */
+    .inspector {
+      display: none;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
     }
 
-    .bank-MB { background-color: var(--bank-mb); }
-    .bank-VCB { background-color: var(--bank-vcb); }
-    .bank-TCB { background-color: var(--bank-tcb); }
-    .bank-ACB { background-color: var(--bank-acb); }
-    .bank-OTHER { background-color: #475569; }
-
-    .desc-cell {
-      max-width: 260px;
-      word-break: break-word;
-      color: var(--ink);
+    .inspector.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .note-sub {
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 16px;
+      flex: 1;
+    }
+
+    .inspector-item span {
       display: block;
-      font-size: 0.73rem;
-      color: var(--text-secondary);
-      margin-top: 0.2rem;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
     }
 
-    .method-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.69rem;
-      background: var(--bg-inset);
-      border: 1px solid var(--hairline);
+    .inspector-item strong {
+      font-size: 14px;
       color: var(--ink);
-      padding: 0.1rem 0.38rem;
-      border-radius: 3px;
-      margin-top: 0.22rem;
     }
 
-    .text-right {
-      text-align: right;
+    /* Step Footer Navigation */
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 1120px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .kpi-card:last-child {
-        grid-column: 1 / -1;
-      }
-      .ledger-layout {
-        grid-template-columns: 1fr;
-      }
-      .csv-grid {
-        grid-template-columns: 1fr;
-      }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
     }
 
-    @media (max-width: 640px) {
-      .topbar {
-        padding: 0.85rem 0.85rem;
-      }
-      .workspace {
-        padding: 0.85rem 0.85rem 2rem;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-      .kpi-card:last-child {
-        grid-column: auto;
-      }
-      .control-actions {
-        width: 100%;
-      }
-      .control-actions .btn {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .search-box {
-        width: 100%;
-      }
-      .search-box input {
-        width: 100%;
-        flex: 1;
-      }
-      .pipeline-canvas {
-        padding: 0.65rem 0.5rem;
-      }
-      .price-tag {
-        width: 100%;
-      }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .flow-line {
-        animation: none !important;
-      }
+    .icon-del {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .icon-del:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .container { padding: 20px 16px 48px; }
+      .topbar-inner { padding: 12px 16px; }
+      .stepper { grid-template-columns: 1fr; gap: 8px; }
+      .kpi-grid { grid-template-columns: 1fr; gap: 12px; }
+      .quick-form, .quick-form-tx { grid-template-columns: 1fr; }
+      .inspector-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      thead th, tbody td { padding: 12px 14px; }
+      .brand-tag { display: none; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38" rx="4" fill="#FFFFFF" stroke="#DCE2EC" stroke-width="1.5"/>
-          <rect x="1" y="1" width="38" height="5" rx="2" fill="#1D4ED8"/>
-          <rect x="6" y="11" width="10" height="9" rx="1.5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
-          <path d="M8.5 14.5h5M8.5 17.5h3" stroke="#1D4ED8" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M16 15.5h7" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="2 1.5"/>
-          <rect x="24" y="11" width="10" height="22" rx="1.5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
-          <path d="M24 16.5h10M24 22h10M29 16.5v16.5" stroke="#15803D" stroke-width="1.2"/>
-          <circle cx="11" cy="28" r="3.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#EFF6FF"/>
+          <rect x="7" y="10" width="9" height="16" rx="2" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+          <path d="M16 18h4" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="20" y="10" width="9" height="16" rx="2" fill="#ECFDF5" stroke="#15803D" stroke-width="1.6"/>
+          <path d="M22.5 18l1.6 1.6 3-3.2" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="brand-title">
-          <div class="brand-eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>OPS CONSOLE · GOOGLE SHEETS APPS SCRIPT</span>
-          </div>
-          <h1>Đối Soát Sao Kê Ngân Hàng ↔ Đơn Hàng &amp; Công Nợ Zalo</h1>
-          <p>Tự động khớp mã đơn, SĐT, hoặc số tiền ± ngày cho MB Bank, Vietcombank, Techcombank, ACB</p>
+        <div>
+          <span class="brand-name">Đối soát sao kê Zalo</span>
+          <span class="brand-tag">Google Sheets · Apps Script</span>
         </div>
       </div>
-      <div class="price-tag">
-        <span>Trọn gói cài đặt:</span>
-        <strong>1.490.000đ</strong>
-        <span>· Không phí tháng · Bảo hành 3 tháng</span>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="https://github.com/Tthanh2k6/vn-sme-offline-tools/blob/main/tools/zalo-sheets-reconcile/Code.gs" target="_blank" rel="noopener">Xem Code.gs</a>
+        <button type="button" id="btnResetSample" class="btn btn-secondary">Nạp dữ liệu mẫu</button>
       </div>
     </div>
   </header>
 
-  <main class="workspace">
-    <!-- Inline SVG Pipeline Diagram: Zalo Message -> Parser -> Google Sheets -->
-    <section class="pipeline-panel" aria-label="Sơ đồ luồng đối soát tự động">
-      <div class="pipeline-header">
-        <span class="pipeline-title">
-          <span>LUỒNG XỬ LÝ TỰ ĐỘNG</span>
+  <main class="container">
+    <!-- 3-Step Interactive Wizard -->
+    <nav class="stepper" aria-label="Các bước đối soát">
+      <button type="button" class="step-btn" data-step="1" id="navStep1">
+        <span class="step-num">1</span>
+        <span class="step-info">
+          <span class="step-title">Đơn hàng Zalo</span>
+          <span class="step-meta" id="step1Meta">20 đơn đang mở</span>
         </span>
-        <span class="pipeline-meta">ZALO MESSAGE → PARSER ENGINE → GOOGLE SHEETS LEDGER</span>
-      </div>
-      <div class="pipeline-canvas">
-        <svg class="pipeline-svg" viewBox="0 0 1120 124" fill="none" role="img" aria-label="Sơ đồ: Tin nhắn Zalo và sao kê ngân hàng đi qua Bộ phân tích chuẩn hoá mã đơn, SĐT, tiền ± ngày rồi ghi vào bảng Google Sheets KetQuaDoiSoat và DonHang">
-          <!-- Stage 1: Zalo Message & Bank Statement -->
-          <rect x="4" y="10" width="300" height="104" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
-          <rect x="4" y="10" width="300" height="24" rx="3" fill="#EFF6FF"/>
-          <line x1="4" y1="34" x2="304" y2="34" stroke="#BFDBFE" stroke-width="1"/>
-          <circle cx="18" cy="22" r="4" fill="#1D4ED8"/>
-          <text x="29" y="26" fill="#1D4ED8" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">01 · ZALO MESSAGE &amp; SAO KÊ</text>
-          <text x="18" y="56" fill="#0F172A" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="600">Chốt đơn Zalo + CSV MB/VCB/TCB/ACB</text>
-          <text x="18" y="78" fill="#475569" font-family="'JetBrains Mono', monospace" font-size="11.5">"NGUYEN THI MAI ck DH1001"</text>
-          <text x="18" y="98" fill="#1D4ED8" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">+1.450.000đ · 0912345001</text>
+      </button>
+      <button type="button" class="step-btn" data-step="2" id="navStep2">
+        <span class="step-num">2</span>
+        <span class="step-info">
+          <span class="step-title">Sao kê ngân hàng</span>
+          <span class="step-meta" id="step2Meta">25 giao dịch MB/VCB/TCB/ACB</span>
+        </span>
+      </button>
+      <button type="button" class="step-btn active" data-step="3" id="navStep3">
+        <span class="step-num">3</span>
+        <span class="step-info">
+          <span class="step-title">Kết quả &amp; Công nợ</span>
+          <span class="step-meta" id="step3Meta">15 khớp đủ · 10 cần xử lý</span>
+        </span>
+      </button>
+    </nav>
 
-          <!-- Connector 1 -> 2 -->
-          <line x1="304" y1="62" x2="404" y2="62" stroke="#1D4ED8" stroke-width="1.5" class="flow-line"/>
-          <path d="M398 57 L406 62 L398 67" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="326" y="38" width="56" height="17" rx="3" fill="#FFFFFF" stroke="#DCE2EC" stroke-width="1"/>
-          <text x="354" y="50" text-anchor="middle" fill="#475569" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600">RAW CSV</text>
-
-          <!-- Stage 2: Parser Engine -->
-          <rect x="408" y="10" width="304" height="104" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-          <rect x="408" y="10" width="304" height="24" rx="3" fill="#F1F5F9"/>
-          <line x1="408" y1="34" x2="712" y2="34" stroke="#DCE2EC" stroke-width="1"/>
-          <circle cx="422" cy="22" r="4" fill="#0F172A"/>
-          <text x="433" y="26" fill="#0F172A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">02 · PARSER &amp; MATCH ENGINE</text>
-          <text x="422" y="55" fill="#0F172A" font-family="'JetBrains Mono', monospace" font-size="11.5">1. Tách mã đơn (DH / ĐH / Đơn)</text>
-          <text x="422" y="76" fill="#0F172A" font-family="'JetBrains Mono', monospace" font-size="11.5">2. Chuẩn hoá SĐT (+84 → 0x)</text>
-          <text x="422" y="97" fill="#0F172A" font-family="'JetBrains Mono', monospace" font-size="11.5">3. Khớp tiền ±3 ngày &amp; lọc trùng</text>
-
-          <!-- Connector 2 -> 3 -->
-          <line x1="712" y1="62" x2="812" y2="62" stroke="#15803D" stroke-width="1.5" class="flow-line"/>
-          <path d="M806 57 L814 62 L806 67" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="734" y="38" width="56" height="17" rx="3" fill="#FFFFFF" stroke="#DCE2EC" stroke-width="1"/>
-          <text x="762" y="50" text-anchor="middle" fill="#15803D" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">VERIFIED</text>
-
-          <!-- Stage 3: Google Sheets Ledger -->
-          <rect x="816" y="10" width="300" height="104" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
-          <rect x="816" y="10" width="300" height="24" rx="3" fill="#F0FDF4"/>
-          <line x1="816" y1="34" x2="1116" y2="34" stroke="#BBF7D0" stroke-width="1"/>
-          <circle cx="830" cy="22" r="4" fill="#15803D"/>
-          <text x="841" y="26" fill="#15803D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">03 · GOOGLE SHEETS LEDGER</text>
-          <rect x="830" y="46" width="122" height="22" rx="3" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
-          <text x="891" y="61" text-anchor="middle" fill="#15803D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">✓ KHỚP ĐỦ 100%</text>
-          <rect x="962" y="46" width="138" height="22" rx="3" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
-          <text x="1031" y="61" text-anchor="middle" fill="#DC2626" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">! LỆCH / CHƯA KHỚP</text>
-          <text x="830" y="92" fill="#475569" font-family="'JetBrains Mono', monospace" font-size="11">Sheet: KetQuaDoiSoat · DonHang</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Action & Control Deck -->
-    <section class="control-deck" aria-label="Bảng điều khiển đối soát">
-      <div class="control-actions">
-        <button type="button" id="btnRunSample" class="btn btn-primary">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 1.5L3.5 9h4.5l-1.5 5.5L12.5 7H8l1.5-5.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <span>Chạy đối soát mẫu (25 giao dịch MB/VCB/TCB/ACB)</span>
-        </button>
-        <button type="button" id="btnToggleCsv" class="btn btn-secondary" aria-expanded="false" aria-controls="csvDrawer">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 6h5M5.5 9h5M5.5 11.5h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <span>Tự dán CSV / TSV sao kê để thử</span>
-        </button>
-        <button type="button" id="btnExportCsv" class="btn btn-secondary">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3l3-3M2.5 12.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Xuất file KetQuaDoiSoat.csv</span>
-        </button>
+    <!-- STEP 1: ZALO ORDERS -->
+    <section class="step-panel" id="panelStep1" aria-label="Bước 1: Nhập đơn hàng Zalo">
+      <div class="section-head">
+        <div>
+          <h1>Bước 1: Sổ đơn hàng Zalo</h1>
+          <p>Dùng sẵn 20 đơn mẫu hoặc tự thêm đơn mới để kiểm thử trực tiếp.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(2)">Tiếp tục: Bước 2 →</button>
       </div>
 
-      <div class="control-options">
-        <div class="option-group">
-          <label for="dateWindowInput">Khung ngày khớp tiền tự động:</label>
-          <select id="dateWindowInput" class="input-control">
-            <option value="1">±1 ngày</option>
-            <option value="3" selected>±3 ngày (Khuyên dùng)</option>
-            <option value="5">±5 ngày</option>
-            <option value="7">±7 ngày</option>
-          </select>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Thêm nhanh 1 đơn hàng mới</span>
+          <button type="button" class="btn btn-ghost" id="btnToggleOrdersPaste">Dán từ Excel / CSV</button>
+        </div>
+        <div class="card-body">
+          <form id="addOrderForm" class="quick-form">
+            <div class="field">
+              <label for="inOrderId">Mã đơn</label>
+              <input id="inOrderId" class="input mono" placeholder="DH1021" required>
+            </div>
+            <div class="field">
+              <label for="inOrderName">Tên khách hàng</label>
+              <input id="inOrderName" class="input" placeholder="Nguyễn Văn An" required>
+            </div>
+            <div class="field">
+              <label for="inOrderPhone">Số điện thoại</label>
+              <input id="inOrderPhone" class="input mono" placeholder="0909123456">
+            </div>
+            <div class="field">
+              <label for="inOrderAmount">Số tiền (VNĐ)</label>
+              <input id="inOrderAmount" class="input mono" type="number" min="1000" step="1000" placeholder="850000" required>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Thêm đơn</button>
+          </form>
+
+          <div id="ordersPasteBox" class="paste-box">
+            <textarea id="ordersCsvInput" aria-label="Dữ liệu CSV đơn hàng" spellcheck="false"></textarea>
+            <button type="button" id="btnApplyOrdersCsv" class="btn btn-secondary">Cập nhật danh sách đơn từ CSV</button>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Collapsible CSV / TSV Paste Drawer -->
-    <section id="csvDrawer" class="csv-drawer" aria-label="Khung dán dữ liệu CSV hoặc TSV">
-      <div class="csv-grid">
-        <div class="csv-box">
-          <label for="ordersCsvInput">
-            1. Danh sách Đơn hàng / Công nợ (Sheet DonHang)
-            <span>Định dạng: Mã đơn, Khách hàng, SĐT, Số tiền, Ngày đơn</span>
-          </label>
-          <textarea id="ordersCsvInput" spellcheck="false"></textarea>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Danh sách đơn hàng hiện có (<span id="step1Count">20</span>)</span>
+          <button type="button" class="btn btn-ghost" id="btnClearOrders">Xóa hết để nhập mới</button>
         </div>
-        <div class="csv-box">
-          <label for="statementsCsvInput">
-            2. Dữ liệu Sao kê Ngân hàng (Sheet SaoKe — CSV hoặc copy từ Excel)
-            <span>Định dạng: Mã GD, Ngân hàng, Ngày GD, Số tiền ghi có, Nội dung</span>
-          </label>
-          <textarea id="statementsCsvInput" spellcheck="false"></textarea>
-        </div>
-      </div>
-      <div>
-        <button type="button" id="btnRunCustomCsv" class="btn btn-primary">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 3l9 5-9 5V3z" fill="currentColor"/></svg>
-          <span>Chạy đối soát từ dữ liệu đã dán</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Live KPI Summary Strip (Swiss 1px Hairline Seam Grid) -->
-    <section class="kpi-grid" aria-live="polite" id="kpiSummary">
-      <div class="kpi-card kpi-match">
-        <span class="kpi-label">Khớp đủ 100%</span>
-        <span class="kpi-value mono" id="kpiExactCount">0 GD</span>
-        <span class="kpi-sub mono" id="kpiValidAmount">0đ đã ghi nhận</span>
-      </div>
-      <div class="kpi-card kpi-warn">
-        <span class="kpi-label">Lệch tiền (Thiếu / Thừa)</span>
-        <span class="kpi-value mono" id="kpiPartialCount">0 GD</span>
-        <span class="kpi-sub" id="kpiPartialSub">Khách cọc 1 phần hoặc cộng ship</span>
-      </div>
-      <div class="kpi-card kpi-dup">
-        <span class="kpi-label">Chuyển trùng / Trùng dòng</span>
-        <span class="kpi-value mono" id="kpiDupCount">0 GD</span>
-        <span class="kpi-sub mono" id="kpiDupAmount">0đ tách riêng</span>
-      </div>
-      <div class="kpi-card kpi-unmatch">
-        <span class="kpi-label">Chưa khớp đơn nào</span>
-        <span class="kpi-value mono" id="kpiUnmatchCount">0 GD</span>
-        <span class="kpi-sub mono" id="kpiUnmatchAmount">0đ cần kiểm tra</span>
-      </div>
-      <div class="kpi-card kpi-debt">
-        <span class="kpi-label">Tổng công nợ còn phải thu</span>
-        <span class="kpi-value mono" id="kpiRemainingDebt">0đ</span>
-        <span class="kpi-sub mono" id="kpiTotalOrderAmount">Trên tổng 0đ tiền đơn</span>
-      </div>
-    </section>
-
-    <!-- Filter & Search Bar -->
-    <section class="filter-bar" aria-label="Bộ lọc trạng thái giao dịch">
-      <div class="filter-tabs" role="tablist">
-        <button type="button" class="filter-tab active" data-filter="ALL">Tất cả (<span class="count-num" id="countAll">0</span>)</button>
-        <button type="button" class="filter-tab" data-filter="KHOP_DU">Khớp đủ (<span class="count-num" id="countExact">0</span>)</button>
-        <button type="button" class="filter-tab" data-filter="LECH_TIEN">Lệch tiền (<span class="count-num" id="countMismatch">0</span>)</button>
-        <button type="button" class="filter-tab" data-filter="TRUNG_GIAO_DICH">Chuyển trùng (<span class="count-num" id="countDup">0</span>)</button>
-        <button type="button" class="filter-tab" data-filter="CHUA_KHOP">Chưa khớp (<span class="count-num" id="countUnmatch">0</span>)</button>
-      </div>
-      <div class="search-box">
-        <label for="searchInput">Tìm nhanh:</label>
-        <input type="search" id="searchInput" placeholder="Mã đơn, SĐT, tên khách, nội dung...">
-      </div>
-    </section>
-
-    <!-- Dual-Pane Ledger Matcher -->
-    <section class="ledger-layout" aria-label="Bảng đối chiếu song song Sao kê và Đơn hàng">
-      <!-- Left Pane: KetQuaDoiSoat -->
-      <div class="panel">
-        <div class="panel-header">
-          <h2>
-            <span>Bảng Kết Quả Đối Soát Sao Kê</span>
-            <span class="sheet-pill">Sheet: KetQuaDoiSoat</span>
-          </h2>
-          <span class="panel-hint">Bấm dòng giao dịch để sáng đơn hàng →</span>
-        </div>
-        <div class="table-scroll">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th scope="col">NH / Mã GD</th>
-                <th scope="col">Ngày</th>
-                <th scope="col" class="text-right">Số tiền ghi có</th>
-                <th scope="col">Nội dung chuyển khoản</th>
-                <th scope="col">Đơn khớp &amp; Cách khớp</th>
-                <th scope="col">Trạng thái</th>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>SĐT</th>
+                <th>Ngày đơn</th>
+                <th class="text-right">Tiền đơn</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="step1OrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span></span>
+        <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(2)">Tiếp tục: Nhập sao kê (Bước 2) →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: BANK STATEMENTS -->
+    <section class="step-panel" id="panelStep2" aria-label="Bước 2: Nhập sao kê ngân hàng">
+      <div class="section-head">
+        <div>
+          <h1>Bước 2: Nhập sao kê ngân hàng</h1>
+          <p>Tải file CSV từ ngân hàng, dán từ Excel, hoặc gõ thử 1 dòng chuyển khoản bên dưới.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="btnRunReconcileTop">Chạy đối soát → Bước 3</button>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="dropzone" id="csvDropzone">
+            <div class="dropzone-text">
+              <strong>Kéo thả file sao kê (.csv / .tsv) vào đây</strong>
+              <span>Hỗ trợ MB Bank, Vietcombank, Techcombank, ACB — xử lý hoàn toàn trên trình duyệt của bạn.</span>
+            </div>
+            <div class="dropzone-actions">
+              <input type="file" id="fileStatementInput" accept=".csv,.tsv,.txt" hidden>
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('fileStatementInput').click()">Chọn file CSV</button>
+              <button type="button" class="btn btn-ghost" id="btnToggleTxPaste">Dán từ Excel</button>
+            </div>
+          </div>
+
+          <form id="addTxForm" class="quick-form-tx">
+            <div class="field">
+              <label for="inTxBank">Ngân hàng</label>
+              <select id="inTxBank" class="input">
+                <option value="MB">MB</option>
+                <option value="VCB">VCB</option>
+                <option value="TCB">TCB</option>
+                <option value="ACB">ACB</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inTxAmount">Số tiền ghi có</label>
+              <input id="inTxAmount" class="input mono" type="number" min="1000" step="1000" placeholder="850000" required>
+            </div>
+            <div class="field">
+              <label for="inTxDesc">Nội dung chuyển khoản (thử gõ thiếu dấu / viết tắt)</label>
+              <input id="inTxDesc" class="input" placeholder="VD: nguyen van an ck don 1021 hoac 0909123456" required>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Thêm giao dịch</button>
+          </form>
+
+          <div id="txPasteBox" class="paste-box">
+            <textarea id="statementsCsvInput" aria-label="Dữ liệu CSV sao kê" spellcheck="false"></textarea>
+            <button type="button" id="btnApplyTxCsv" class="btn btn-secondary">Cập nhật sao kê từ CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sao kê chờ đối soát (<span id="step2Count">25</span> giao dịch)</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label for="dateWindowInput" style="font-size:12.5px;color:var(--ink-secondary);">Khung ngày khớp tiền:</label>
+            <select id="dateWindowInput" class="input" style="width:auto;height:34px;">
+              <option value="1">±1 ngày</option>
+              <option value="3" selected>±3 ngày</option>
+              <option value="5">±5 ngày</option>
+              <option value="7">±7 ngày</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngân hàng</th>
+                <th>Ngày</th>
+                <th>Nội dung chuyển khoản</th>
+                <th class="text-right">Số tiền</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="step2TxBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1)">← Quay lại Bước 1</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btnRunReconcileBottom">Chạy đối soát ngay →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: RESULTS & DEBT -->
+    <section class="step-panel active" id="panelStep3" aria-label="Bước 3: Kết quả đối soát">
+      <div class="section-head">
+        <div>
+          <h1>Kết quả đối soát sao kê</h1>
+          <p>Hệ thống đã tự khớp theo mã đơn, SĐT và số tiền ± ngày. Bấm vào từng dòng để xem chi tiết.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(1)">+ Thêm đơn / Sao kê thử</button>
+          <button type="button" id="btnExportCsv" class="btn btn-primary">Xuất KetQuaDoiSoat.csv</button>
+        </div>
+      </div>
+
+      <!-- 3 Clean KPI Cards -->
+      <div class="kpi-grid" aria-live="polite">
+        <div class="kpi-card kpi-green">
+          <span class="kpi-label">Khớp đủ 100%</span>
+          <span class="kpi-value mono" id="kpiExact">15 / 25</span>
+          <span class="kpi-sub mono" id="kpiReceived">26.760.000đ thực thu hợp lệ</span>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <span class="kpi-label">Cần kiểm tra lại</span>
+          <span class="kpi-value mono" id="kpiAttention">10 GD</span>
+          <span class="kpi-sub" id="kpiBreakdown">4 lệch tiền · 2 trùng · 4 chưa khớp</span>
+        </div>
+        <div class="kpi-card kpi-blue">
+          <span class="kpi-label">Công nợ còn phải thu</span>
+          <span class="kpi-value mono" id="kpiDebt">6.670.000đ</span>
+          <span class="kpi-sub mono" id="kpiOrderTotal">Trên tổng 33.360.000đ (20 đơn)</span>
+        </div>
+      </div>
+
+      <!-- View Switcher: Transactions vs Orders -->
+      <div class="view-switcher" role="tablist">
+        <button type="button" class="view-tab active" data-view="transactions" id="tabViewTx">Kết quả sao kê (<span id="tabTxCount">25</span>)</button>
+        <button type="button" class="view-tab" data-view="orders" id="tabViewOrders">Sổ công nợ đơn hàng (<span id="tabOrdCount">20</span>)</button>
+      </div>
+
+      <!-- Row Detail Inspector -->
+      <div class="inspector" id="rowInspector" aria-live="polite">
+        <div class="inspector-grid" id="inspectorContent"></div>
+        <button type="button" class="btn btn-ghost" onclick="closeInspector()">Đóng ×</button>
+      </div>
+
+      <!-- View A: Reconciled Transactions -->
+      <div class="card" id="viewTransactions">
+        <div class="toolbar">
+          <div class="pill-group" role="tablist">
+            <button type="button" class="pill active" data-filter="ALL">Tất cả (<span id="countAll">25</span>)</button>
+            <button type="button" class="pill" data-filter="KHOP_DU">Khớp đủ (<span id="countExact">15</span>)</button>
+            <button type="button" class="pill" data-filter="LECH_TIEN">Lệch tiền (<span id="countMismatch">4</span>)</button>
+            <button type="button" class="pill" data-filter="TRUNG_GIAO_DICH">Chuyển trùng (<span id="countDup">2</span>)</button>
+            <button type="button" class="pill" data-filter="CHUA_KHOP">Chưa khớp (<span id="countUnmatch">4</span>)</button>
+          </div>
+          <input type="search" id="searchInput" class="search-input" placeholder="Tìm mã đơn, tên khách, SĐT..." aria-label="Tìm nhanh giao dịch">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngân hàng</th>
+                <th>Nội dung chuyển khoản</th>
+                <th class="text-right">Số tiền</th>
+                <th>Đơn khớp</th>
+                <th>Trạng thái</th>
               </tr>
             </thead>
             <tbody id="reconcileTableBody"></tbody>
@@ -1080,24 +1065,21 @@
         </div>
       </div>
 
-      <!-- Right Pane: DonHang -->
-      <div class="panel">
-        <div class="panel-header">
-          <h2>
-            <span>Sổ Đơn Hàng &amp; Công Nợ Zalo</span>
-            <span class="sheet-pill">Sheet: DonHang</span>
-          </h2>
-          <span class="panel-hint mono" id="orderStatsBadge">20 đơn hàng</span>
+      <!-- View B: Orders & Debt -->
+      <div class="card" id="viewOrders" style="display:none;">
+        <div class="card-header">
+          <span class="card-title">Tổng hợp công nợ theo từng đơn Zalo</span>
+          <button type="button" class="btn btn-ghost" onclick="goToStep(1)">Chỉnh sửa đơn ở Bước 1 →</button>
         </div>
-        <div class="table-scroll">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th scope="col">Mã đơn</th>
-                <th scope="col">Khách hàng / SĐT</th>
-                <th scope="col" class="text-right">Tiền đơn</th>
-                <th scope="col" class="text-right">Đã thu / Còn nợ</th>
-                <th scope="col">Trạng thái đơn</th>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th class="text-right">Tiền đơn</th>
+                <th class="text-right">Đã thu / Còn nợ</th>
+                <th>Trạng thái</th>
               </tr>
             </thead>
             <tbody id="ordersTableBody"></tbody>
@@ -1106,6 +1088,8 @@
       </div>
     </section>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const ORDER_PREFIXES = ['DH', 'DON', 'HD', 'ORD', 'SO', 'INV'];
@@ -1161,20 +1145,22 @@
       { txId: 'ACB.882025', bank: 'ACB', txDate: '2026-11-27', amount: 2750000, description: 'CTY TNHH MTV MINH PHAT tam ung' }
     ];
 
+    // Live State
+    let liveOrders = SAMPLE_ORDERS.map((o) => ({ ...o }));
+    let liveStatements = SAMPLE_STATEMENTS.map((s) => ({ ...s }));
+    let currentReport = null;
+    let activeStep = 3;
+    let activeFilter = 'ALL';
+    let searchQuery = '';
+    let selectedTxIdx = -1;
+
     function stripVietnameseDiacritics(str) {
       if (str === null || str === undefined) return '';
-      return String(str)
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd')
-        .replace(/Đ/g, 'D');
+      return String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
     }
 
     function normalizeText(str) {
-      return stripVietnameseDiacritics(str)
-        .toUpperCase()
-        .replace(/[^A-Z0-9+]+/g, ' ')
-        .trim();
+      return stripVietnameseDiacritics(str).toUpperCase().replace(/[^A-Z0-9+]+/g, ' ').trim();
     }
 
     function parseAmount(raw) {
@@ -1285,13 +1271,11 @@
         orderId: String(o.orderId || `DH${1000 + idx}`).trim(),
         normId: normalizeOrderCode(o.orderId || `DH${1000 + idx}`),
         customerName: String(o.customerName || '').trim(),
-        normName: normalizeText(o.customerName || ''),
         phone: normalizePhone(o.phone || ''),
         amount: parseAmount(o.amount ?? 0),
-        orderDate: parseVNDate(o.orderDate || ''),
+        orderDate: parseVNDate(o.orderDate || '2026-11-27'),
         paidAmount: 0,
-        matchedTxIds: [],
-        matchMethods: []
+        matchedTxIds: []
       }));
 
       const knownOrderIds = orders.map((o) => o.orderId);
@@ -1304,7 +1288,7 @@
         const rawTx = rawStatements[i];
         const txId = String(rawTx.txId || `GD-${i + 1}`).trim();
         const bank = detectBankFormat(rawTx);
-        const txDate = parseVNDate(rawTx.txDate || '');
+        const txDate = parseVNDate(rawTx.txDate || '2026-11-27');
         const amount = parseAmount(rawTx.amount ?? 0);
         const description = String(rawTx.description || '').trim();
         const normDesc = normalizeText(description);
@@ -1316,14 +1300,13 @@
 
         if ((txIdKey && seenTxIds.has(txIdKey)) || seenFingerprints.has(fingerprint)) {
           results.push({
-            txId, bank, txDate, amount, description,
+            idx: i, txId, bank, txDate, amount, description,
             matchedOrderId: extractedCodes[0] || '',
             matchedCustomer: '',
             matchMethodLabel: 'Trùng dòng sao kê',
-            diffAmount: 0,
             status: 'TRUNG_GIAO_DICH',
             statusLabel: 'Chuyển trùng',
-            note: `Trùng mã giao dịch ngân hàng (${txId})`
+            note: `Trùng mã giao dịch (${txId})`
           });
           continue;
         }
@@ -1331,14 +1314,12 @@
         seenFingerprints.add(fingerprint);
 
         let matchedOrder = null;
-        let matchMethod = '';
         let matchMethodLabel = '';
 
         for (const code of extractedCodes) {
           const cand = orderByNormId.get(normalizeOrderCode(code));
           if (cand) {
             matchedOrder = cand;
-            matchMethod = 'MA_DON';
             matchMethodLabel = `Mã đơn (${cand.orderId})`;
             break;
           }
@@ -1349,9 +1330,7 @@
             const cands = orders.filter((o) => o.phone === phone);
             if (cands.length > 0) {
               matchedOrder = cands.find((o) => o.amount - o.paidAmount === amount && o.paidAmount < o.amount)
-                || cands.find((o) => o.paidAmount < o.amount)
-                || cands[0];
-              matchMethod = 'SDT';
+                || cands.find((o) => o.paidAmount < o.amount) || cands[0];
               matchMethodLabel = `SĐT (${phone})`;
               break;
             }
@@ -1367,37 +1346,34 @@
           if (cands.length > 0) {
             matchedOrder = cands[0];
             const d = daysBetween(txDate, matchedOrder.orderDate);
-            matchMethod = 'TIEN_NGAY';
-            matchMethodLabel = `Khớp tiền + ngày (±${d} ngày)`;
+            matchMethodLabel = `Tiền + ngày (±${d} ngày)`;
           }
         }
 
         if (!matchedOrder) {
           results.push({
-            txId, bank, txDate, amount, description,
+            idx: i, txId, bank, txDate, amount, description,
             matchedOrderId: '',
             matchedCustomer: '',
-            matchMethodLabel: 'Không tìm thấy đơn',
-            diffAmount: amount,
+            matchMethodLabel: 'Chưa nhận diện',
             status: 'CHUA_KHOP',
             statusLabel: 'Chưa khớp',
             note: extractedCodes.length > 0
-              ? `Có mã ${extractedCodes.join(', ')} nhưng không tồn tại trong sổ Đơn Hàng`
-              : 'Không tìm thấy mã đơn, SĐT hoặc đơn khớp tiền trong khung ngày'
+              ? `Có mã ${extractedCodes.join(', ')} nhưng không có trong sổ đơn`
+              : 'Không khớp mã đơn, SĐT hoặc tiền trong khung ngày'
           });
           continue;
         }
 
         if (matchedOrder.paidAmount >= matchedOrder.amount) {
           results.push({
-            txId, bank, txDate, amount, description,
+            idx: i, txId, bank, txDate, amount, description,
             matchedOrderId: matchedOrder.orderId,
             matchedCustomer: matchedOrder.customerName,
             matchMethodLabel,
-            diffAmount: amount,
             status: 'TRUNG_GIAO_DICH',
             statusLabel: 'Chuyển trùng',
-            note: `Đơn ${matchedOrder.orderId} đã thanh toán đủ từ GD trước (${matchedOrder.matchedTxIds.join(', ')})`
+            note: `Đơn ${matchedOrder.orderId} đã thu đủ ở giao dịch trước`
           });
           continue;
         }
@@ -1405,32 +1381,28 @@
         const prevPaid = matchedOrder.paidAmount;
         matchedOrder.paidAmount += amount;
         matchedOrder.matchedTxIds.push(txId);
-        matchedOrder.matchMethods.push(matchMethod);
 
         const diffAmount = matchedOrder.paidAmount - matchedOrder.amount;
         let status, statusLabel, note;
         if (diffAmount === 0) {
           status = 'KHOP_DU';
           statusLabel = 'Khớp đủ';
-          note = prevPaid > 0
-            ? `Thanh toán nốt phần còn thiếu đơn ${matchedOrder.orderId}`
-            : `Khớp 100% đơn ${matchedOrder.orderId}`;
+          note = prevPaid > 0 ? `Hoàn tất phần còn thiếu đơn ${matchedOrder.orderId}` : `Khớp đủ 100% đơn ${matchedOrder.orderId}`;
         } else if (diffAmount < 0) {
           status = 'THANH_TOAN_MOT_PHAN';
-          statusLabel = 'Thiếu tiền (Một phần)';
+          statusLabel = 'Thiếu tiền';
           note = `Còn thiếu ${formatVND(Math.abs(diffAmount))}`;
         } else {
           status = 'THUA_TIEN';
           statusLabel = 'Thừa tiền';
-          note = `Thừa ${formatVND(diffAmount)} (cộng ship/chuyển dư)`;
+          note = `Thừa ${formatVND(diffAmount)}`;
         }
 
         results.push({
-          txId, bank, txDate, amount, description,
+          idx: i, txId, bank, txDate, amount, description,
           matchedOrderId: matchedOrder.orderId,
           matchedCustomer: matchedOrder.customerName,
           matchMethodLabel,
-          diffAmount,
           status,
           statusLabel,
           note
@@ -1469,12 +1441,11 @@
           partialOrMismatchCount,
           duplicateCount,
           unmatchedCount,
+          attentionCount: partialOrMismatchCount + duplicateCount + unmatchedCount,
           totalOrderAmount: orders.reduce((s, o) => s + o.amount, 0),
           totalReceivedValid: results
             .filter((r) => ['KHOP_DU', 'THANH_TOAN_MOT_PHAN', 'THUA_TIEN'].includes(r.status))
             .reduce((s, r) => s + r.amount, 0),
-          totalDuplicateAmount: results.filter((r) => r.status === 'TRUNG_GIAO_DICH').reduce((s, r) => s + r.amount, 0),
-          totalUnmatchedAmount: results.filter((r) => r.status === 'CHUA_KHOP').reduce((s, r) => s + r.amount, 0),
           totalRemainingDebt: orderSummaries.reduce((s, o) => s + o.remainingAmount, 0)
         }
       };
@@ -1490,233 +1461,382 @@
       return div.innerHTML;
     }
 
-    let currentReport = null;
-    let activeFilter = 'ALL';
-    let searchQuery = '';
-    let selectedOrderId = '';
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
 
-    function populateCsvTextareas() {
-      const ordersCsv = ['Mã đơn,Khách hàng,SĐT,Số tiền,Ngày đơn']
-        .concat(SAMPLE_ORDERS.map((o) => `${o.orderId},${o.customerName},${o.phone},${o.amount},${o.orderDate}`))
+    function goToStep(step) {
+      activeStep = step;
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`panelStep${n}`).classList.toggle('active', n === step);
+        const btn = document.getElementById(`navStep${n}`);
+        btn.classList.toggle('active', n === step);
+        btn.classList.toggle('done', n < step);
+      });
+      if (step === 3) runAndRender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncCsvBoxes() {
+      document.getElementById('ordersCsvInput').value = ['Mã đơn,Khách hàng,SĐT,Số tiền,Ngày đơn']
+        .concat(liveOrders.map((o) => `${o.orderId},${o.customerName},${o.phone},${o.amount},${o.orderDate}`))
         .join('\n');
-      const statementsCsv = ['Mã GD,Ngân hàng,Ngày GD,Số tiền ghi có,Nội dung']
-        .concat(SAMPLE_STATEMENTS.map((s) => `${s.txId},${s.bank},${s.txDate},${s.amount},${s.description}`))
+      document.getElementById('statementsCsvInput').value = ['Mã GD,Ngân hàng,Ngày GD,Số tiền ghi có,Nội dung']
+        .concat(liveStatements.map((s) => `${s.txId},${s.bank},${s.txDate},${s.amount},${s.description}`))
         .join('\n');
-      document.getElementById('ordersCsvInput').value = ordersCsv;
-      document.getElementById('statementsCsvInput').value = statementsCsv;
     }
 
-    function parseSimpleCsvOrders(text) {
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const start = /ma don|khach|sdt|so tien/i.test(stripVietnameseDiacritics(lines[0] || '')) ? 1 : 0;
-      const out = [];
-      for (let i = start; i < lines.length; i++) {
-        const delim = lines[i].includes('\t') ? '\t' : ',';
-        const parts = lines[i].split(delim).map((p) => p.trim());
-        if (parts.length >= 4) {
-          out.push({
-            orderId: parts[0],
-            customerName: parts[1],
-            phone: parts[2],
-            amount: parseAmount(parts[3]),
-            orderDate: parts[4] || '2026-11-27'
-          });
-        }
+    function renderStep1Orders() {
+      document.getElementById('step1Count').textContent = liveOrders.length;
+      document.getElementById('step1Meta').textContent = `${liveOrders.length} đơn đang mở`;
+      const tbody = document.getElementById('step1OrdersBody');
+      if (liveOrders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:32px;">Chưa có đơn hàng nào. Hãy thêm đơn mới ở trên hoặc bấm "Nạp dữ liệu mẫu".</td></tr>';
+        return;
       }
-      return out;
+      tbody.innerHTML = liveOrders.map((o, idx) => `
+        <tr>
+          <td class="mono" style="font-weight:600;">${escapeHtml(o.orderId)}</td>
+          <td>${escapeHtml(o.customerName)}</td>
+          <td class="mono" style="color:var(--ink-secondary);">${escapeHtml(o.phone || '—')}</td>
+          <td class="mono" style="color:var(--ink-muted);">${escapeHtml(o.orderDate)}</td>
+          <td class="mono text-right" style="font-weight:600;">${formatVND(o.amount)}</td>
+          <td class="text-right"><button type="button" class="icon-del" title="Xóa đơn" onclick="removeOrder(${idx})">×</button></td>
+        </tr>
+      `).join('');
     }
 
-    function parseSimpleCsvStatements(text) {
-      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const start = /ma gd|ngan hang|ngay|so tien|noi dung/i.test(stripVietnameseDiacritics(lines[0] || '')) ? 1 : 0;
-      const out = [];
-      for (let i = start; i < lines.length; i++) {
-        const delim = lines[i].includes('\t') ? '\t' : ',';
-        const parts = lines[i].split(delim).map((p) => p.trim());
-        if (parts.length >= 4) {
-          out.push({
-            txId: parts[0],
-            bank: parts[1],
-            txDate: parts[2],
-            amount: parseAmount(parts[3]),
-            description: parts.slice(4).join(', ')
-          });
-        }
+    function renderStep2Statements() {
+      document.getElementById('step2Count').textContent = liveStatements.length;
+      document.getElementById('step2Meta').textContent = `${liveStatements.length} giao dịch chờ đối soát`;
+      const tbody = document.getElementById('step2TxBody');
+      if (liveStatements.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:32px;">Chưa có giao dịch sao kê nào. Tải file CSV hoặc thêm giao dịch ở trên.</td></tr>';
+        return;
       }
-      return out;
+      tbody.innerHTML = liveStatements.map((s, idx) => `
+        <tr>
+          <td><span class="bank-chip bank-${escapeHtml(detectBankFormat(s))}">${escapeHtml(detectBankFormat(s))}</span></td>
+          <td class="mono" style="color:var(--ink-muted);white-space:nowrap;">${escapeHtml(s.txDate)}</td>
+          <td>${escapeHtml(s.description)}</td>
+          <td class="mono text-right" style="font-weight:600;">+${formatVND(s.amount)}</td>
+          <td class="text-right"><button type="button" class="icon-del" title="Xóa giao dịch" onclick="removeStatement(${idx})">×</button></td>
+        </tr>
+      `).join('');
     }
 
-    function renderReport(report) {
-      currentReport = report;
-      const s = report.summary;
+    function removeOrder(idx) {
+      liveOrders.splice(idx, 1);
+      syncCsvBoxes();
+      renderStep1Orders();
+      runAndRender();
+    }
 
-      document.getElementById('kpiExactCount').textContent = `${s.exactMatchedCount} / ${s.totalTransactions} GD`;
-      document.getElementById('kpiValidAmount').textContent = `${formatVND(s.totalReceivedValid)} thực thu hợp lệ`;
-      document.getElementById('kpiPartialCount').textContent = `${s.partialOrMismatchCount} GD`;
-      document.getElementById('kpiDupCount').textContent = `${s.duplicateCount} GD`;
-      document.getElementById('kpiDupAmount').textContent = `${formatVND(s.totalDuplicateAmount)} tách khỏi doanh thu`;
-      document.getElementById('kpiUnmatchCount').textContent = `${s.unmatchedCount} GD`;
-      document.getElementById('kpiUnmatchAmount').textContent = `${formatVND(s.totalUnmatchedAmount)} cần tra soát`;
-      document.getElementById('kpiRemainingDebt').textContent = formatVND(s.totalRemainingDebt);
-      document.getElementById('kpiTotalOrderAmount').textContent = `Trên tổng ${formatVND(s.totalOrderAmount)} tiền đơn`;
+    function removeStatement(idx) {
+      liveStatements.splice(idx, 1);
+      syncCsvBoxes();
+      renderStep2Statements();
+      runAndRender();
+    }
 
+    function runAndRender() {
+      const win = Number(document.getElementById('dateWindowInput').value) || 3;
+      currentReport = reconcile(liveOrders, liveStatements, { dateWindowDays: win });
+      const s = currentReport.summary;
+
+      document.getElementById('kpiExact').textContent = `${s.exactMatchedCount} / ${s.totalTransactions}`;
+      document.getElementById('kpiReceived').textContent = `${formatVND(s.totalReceivedValid)} thực thu hợp lệ`;
+      document.getElementById('kpiAttention').textContent = `${s.attentionCount} GD`;
+      document.getElementById('kpiBreakdown').textContent = `${s.partialOrMismatchCount} lệch · ${s.duplicateCount} trùng · ${s.unmatchedCount} chưa khớp`;
+      document.getElementById('kpiDebt').textContent = formatVND(s.totalRemainingDebt);
+      document.getElementById('kpiOrderTotal').textContent = `Trên tổng ${formatVND(s.totalOrderAmount)} (${liveOrders.length} đơn)`;
+      document.getElementById('step3Meta').textContent = `${s.exactMatchedCount} khớp đủ · ${s.attentionCount} cần xử lý`;
+
+      document.getElementById('tabTxCount').textContent = s.totalTransactions;
+      document.getElementById('tabOrdCount').textContent = currentReport.orderSummaries.length;
       document.getElementById('countAll').textContent = s.totalTransactions;
       document.getElementById('countExact').textContent = s.exactMatchedCount;
       document.getElementById('countMismatch').textContent = s.partialOrMismatchCount;
       document.getElementById('countDup').textContent = s.duplicateCount;
       document.getElementById('countUnmatch').textContent = s.unmatchedCount;
-      document.getElementById('orderStatsBadge').textContent = `${report.orderSummaries.length} đơn hàng`;
 
-      renderTables();
+      renderStep3Tables();
     }
 
-    function renderTables() {
+    function renderStep3Tables() {
       if (!currentReport) return;
       const q = normalizeText(searchQuery);
-
-      const filteredResults = currentReport.results.filter((r) => {
+      const filtered = currentReport.results.filter((r) => {
         if (activeFilter === 'KHOP_DU' && r.status !== 'KHOP_DU') return false;
         if (activeFilter === 'LECH_TIEN' && r.status !== 'THANH_TOAN_MOT_PHAN' && r.status !== 'THUA_TIEN') return false;
         if (activeFilter === 'TRUNG_GIAO_DICH' && r.status !== 'TRUNG_GIAO_DICH') return false;
         if (activeFilter === 'CHUA_KHOP' && r.status !== 'CHUA_KHOP') return false;
         if (!q) return true;
-        const hay = normalizeText(`${r.txId} ${r.bank} ${r.description} ${r.matchedOrderId} ${r.matchedCustomer} ${r.note}`);
-        return hay.includes(q);
+        return normalizeText(`${r.txId} ${r.bank} ${r.description} ${r.matchedOrderId} ${r.matchedCustomer}`).includes(q);
       });
 
       const txBody = document.getElementById('reconcileTableBody');
-      txBody.innerHTML = filteredResults.map((r) => {
-        const isLinked = selectedOrderId && r.matchedOrderId === selectedOrderId;
-        return `
-          <tr class="row-${r.status} ${isLinked ? 'linked-highlight' : ''}" data-order-id="${escapeHtml(r.matchedOrderId)}">
-            <td>
-              <span class="bank-badge bank-${escapeHtml(r.bank)}">${escapeHtml(r.bank)}</span>
-              <div class="mono" style="font-size:0.75rem;margin-top:0.2rem;color:var(--text-secondary);">${escapeHtml(r.txId)}</div>
-            </td>
-            <td class="mono" style="white-space:nowrap;">${escapeHtml(r.txDate)}</td>
-            <td class="mono text-right" style="font-weight:700;">+${formatVND(r.amount)}</td>
-            <td class="desc-cell">
-              <div>${escapeHtml(r.description)}</div>
-              <span class="note-sub">${escapeHtml(r.note)}</span>
+      if (filtered.length === 0) {
+        txBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:32px;">Không có giao dịch nào khớp bộ lọc.</td></tr>';
+      } else {
+        txBody.innerHTML = filtered.map((r) => `
+          <tr class="clickable ${selectedTxIdx === r.idx ? 'selected' : ''}" onclick="inspectTx(${r.idx})">
+            <td style="white-space:nowrap;">
+              <span class="bank-chip bank-${escapeHtml(r.bank)}">${escapeHtml(r.bank)}</span>
+              <div class="cell-sub mono">${escapeHtml(r.txDate)}</div>
             </td>
             <td>
-              ${r.matchedOrderId ? `<strong class="mono">${escapeHtml(r.matchedOrderId)}</strong> · ${escapeHtml(r.matchedCustomer)}` : '<span style="color:var(--text-muted);">—</span>'}
-              <div><span class="method-tag">${escapeHtml(r.matchMethodLabel)}</span></div>
+              <div class="cell-main">${escapeHtml(r.description)}</div>
+              <div class="cell-sub">${escapeHtml(r.note)}</div>
             </td>
-            <td>
-              <span class="stamp stamp-${r.status}">${escapeHtml(r.statusLabel)}</span>
+            <td class="mono text-right" style="font-weight:600;white-space:nowrap;">+${formatVND(r.amount)}</td>
+            <td style="white-space:nowrap;">
+              ${r.matchedOrderId
+                ? `<div class="cell-main mono">${escapeHtml(r.matchedOrderId)}</div><div class="cell-sub">${escapeHtml(r.matchedCustomer)}</div>`
+                : `<span style="color:var(--ink-muted);">—</span>`}
             </td>
+            <td><span class="status-badge st-${r.status}">${escapeHtml(r.statusLabel)}</span></td>
           </tr>
-        `;
-      }).join('');
+        `).join('');
+      }
 
       const ordBody = document.getElementById('ordersTableBody');
-      ordBody.innerHTML = currentReport.orderSummaries.map((o) => {
-        const isLinked = selectedOrderId && o.orderId === selectedOrderId;
-        return `
-          <tr class="${isLinked ? 'linked-highlight' : ''}" data-order-row="${escapeHtml(o.orderId)}">
-            <td class="mono" style="font-weight:700;">${escapeHtml(o.orderId)}</td>
-            <td>
-              <div style="font-weight:600;">${escapeHtml(o.customerName)}</div>
-              <div class="mono" style="font-size:0.75rem;color:var(--text-secondary);">${escapeHtml(o.phone)} · ${escapeHtml(o.orderDate)}</div>
-            </td>
-            <td class="mono text-right" style="font-weight:600;">${formatVND(o.amount)}</td>
-            <td class="mono text-right">
-              <div style="color:var(--match-text);font-weight:600;">Thu: ${formatVND(o.paidAmount)}</div>
-              ${o.remainingAmount > 0 ? `<div style="color:var(--unmatch-text);font-size:0.75rem;">Nợ: ${formatVND(o.remainingAmount)}</div>` : ''}
-            </td>
-            <td>
-              <span class="stamp stamp-${o.orderStatus}">${escapeHtml(o.orderStatusLabel)}</span>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      ordBody.innerHTML = currentReport.orderSummaries.map((o) => `
+        <tr>
+          <td class="mono" style="font-weight:600;white-space:nowrap;">${escapeHtml(o.orderId)}</td>
+          <td>
+            <div class="cell-main">${escapeHtml(o.customerName)}</div>
+            <div class="cell-sub mono">${escapeHtml(o.phone || '—')}</div>
+          </td>
+          <td class="mono text-right" style="font-weight:600;white-space:nowrap;">${formatVND(o.amount)}</td>
+          <td class="mono text-right" style="white-space:nowrap;">
+            <div style="color:var(--green);font-weight:600;">Đã thu: ${formatVND(o.paidAmount)}</div>
+            ${o.remainingAmount > 0 ? `<div style="color:var(--red);font-size:12px;">Còn nợ: ${formatVND(o.remainingAmount)}</div>` : ''}
+          </td>
+          <td><span class="status-badge st-${o.orderStatus}">${escapeHtml(o.orderStatusLabel)}</span></td>
+        </tr>
+      `).join('');
     }
 
-    // Event Listeners
-    document.getElementById('btnRunSample').addEventListener('click', () => {
-      populateCsvTextareas();
-      const win = Number(document.getElementById('dateWindowInput').value) || 3;
-      selectedOrderId = '';
-      renderReport(reconcile(SAMPLE_ORDERS, SAMPLE_STATEMENTS, { dateWindowDays: win }));
+    function inspectTx(idx) {
+      if (!currentReport) return;
+      const r = currentReport.results.find((x) => x.idx === idx);
+      if (!r) return;
+      selectedTxIdx = idx;
+      const ord = currentReport.orderSummaries.find((o) => o.orderId === r.matchedOrderId);
+      const box = document.getElementById('rowInspector');
+      document.getElementById('inspectorContent').innerHTML = `
+        <div class="inspector-item">
+          <span>Giao dịch (${escapeHtml(r.bank)} · ${escapeHtml(r.txId)})</span>
+          <strong class="mono">+${formatVND(r.amount)} (${escapeHtml(r.txDate)})</strong>
+        </div>
+        <div class="inspector-item">
+          <span>Cách hệ thống khớp</span>
+          <strong>${escapeHtml(r.matchMethodLabel)}</strong>
+        </div>
+        <div class="inspector-item">
+          <span>Tình trạng đơn hàng</span>
+          <strong>${ord ? `${escapeHtml(ord.orderId)} · ${escapeHtml(ord.customerName)} (${escapeHtml(ord.orderStatusLabel)})` : 'Chưa gắn vào đơn nào'}</strong>
+        </div>
+      `;
+      box.classList.add('open');
+      renderStep3Tables();
+    }
+
+    function closeInspector() {
+      selectedTxIdx = -1;
+      document.getElementById('rowInspector').classList.remove('open');
+      renderStep3Tables();
+    }
+
+    function parseCsvOrders(text) {
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const start = /ma don|khach|sdt|so tien/i.test(stripVietnameseDiacritics(lines[0] || '')) ? 1 : 0;
+      const out = [];
+      for (let i = start; i < lines.length; i++) {
+        const delim = lines[i].includes('\t') ? '\t' : ',';
+        const p = lines[i].split(delim).map((x) => x.trim());
+        if (p.length >= 4) out.push({ orderId: p[0], customerName: p[1], phone: p[2], amount: parseAmount(p[3]), orderDate: p[4] || '2026-11-27' });
+      }
+      return out;
+    }
+
+    function parseCsvStatements(text) {
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const start = /ma gd|ngan hang|ngay|so tien|noi dung/i.test(stripVietnameseDiacritics(lines[0] || '')) ? 1 : 0;
+      const out = [];
+      for (let i = start; i < lines.length; i++) {
+        const delim = lines[i].includes('\t') ? '\t' : ',';
+        const p = lines[i].split(delim).map((x) => x.trim());
+        if (p.length >= 4) out.push({ txId: p[0], bank: p[1], txDate: p[2], amount: parseAmount(p[3]), description: p.slice(4).join(', ') });
+      }
+      return out;
+    }
+
+    // Event bindings
+    document.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
     });
 
-    document.getElementById('dateWindowInput').addEventListener('change', () => {
-      const orders = parseSimpleCsvOrders(document.getElementById('ordersCsvInput').value);
-      const statements = parseSimpleCsvStatements(document.getElementById('statementsCsvInput').value);
-      const win = Number(document.getElementById('dateWindowInput').value) || 3;
-      renderReport(reconcile(orders, statements, { dateWindowDays: win }));
+    document.getElementById('btnResetSample').addEventListener('click', () => {
+      liveOrders = SAMPLE_ORDERS.map((o) => ({ ...o }));
+      liveStatements = SAMPLE_STATEMENTS.map((s) => ({ ...s }));
+      syncCsvBoxes();
+      renderStep1Orders();
+      renderStep2Statements();
+      runAndRender();
+      showToast('Đã nạp lại 20 đơn Zalo và 25 giao dịch mẫu');
     });
 
-    document.getElementById('btnToggleCsv').addEventListener('click', (e) => {
-      const drawer = document.getElementById('csvDrawer');
-      const isOpen = drawer.classList.toggle('open');
-      e.currentTarget.setAttribute('aria-expanded', String(isOpen));
+    document.getElementById('btnClearOrders').addEventListener('click', () => {
+      liveOrders = [];
+      syncCsvBoxes();
+      renderStep1Orders();
+      runAndRender();
+      showToast('Đã xóa danh sách đơn mẫu — bạn có thể tự thêm đơn mới');
     });
 
-    document.getElementById('btnRunCustomCsv').addEventListener('click', () => {
-      const orders = parseSimpleCsvOrders(document.getElementById('ordersCsvInput').value);
-      const statements = parseSimpleCsvStatements(document.getElementById('statementsCsvInput').value);
-      const win = Number(document.getElementById('dateWindowInput').value) || 3;
-      selectedOrderId = '';
-      renderReport(reconcile(orders, statements, { dateWindowDays: win }));
+    document.getElementById('addOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const orderId = document.getElementById('inOrderId').value.trim().toUpperCase();
+      const customerName = document.getElementById('inOrderName').value.trim();
+      const phone = document.getElementById('inOrderPhone').value.trim();
+      const amount = parseAmount(document.getElementById('inOrderAmount').value);
+      if (!orderId || !customerName || !amount) return;
+      liveOrders.unshift({ orderId, customerName, phone, amount, orderDate: '2026-11-27' });
+      e.target.reset();
+      syncCsvBoxes();
+      renderStep1Orders();
+      runAndRender();
+      showToast(`Đã thêm đơn ${orderId} (${formatVND(amount)})`);
     });
 
-    document.querySelectorAll('.filter-tab').forEach((btn) => {
+    document.getElementById('addTxForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bank = document.getElementById('inTxBank').value;
+      const amount = parseAmount(document.getElementById('inTxAmount').value);
+      const description = document.getElementById('inTxDesc').value.trim();
+      if (!amount || !description) return;
+      const txId = `${bank}${Date.now().toString().slice(-6)}`;
+      liveStatements.unshift({ txId, bank, txDate: '2026-11-27', amount, description });
+      e.target.reset();
+      syncCsvBoxes();
+      renderStep2Statements();
+      runAndRender();
+      showToast(`Đã thêm giao dịch ${bank} +${formatVND(amount)}`);
+    });
+
+    document.getElementById('btnToggleOrdersPaste').addEventListener('click', () => {
+      document.getElementById('ordersPasteBox').classList.toggle('open');
+    });
+
+    document.getElementById('btnToggleTxPaste').addEventListener('click', () => {
+      document.getElementById('txPasteBox').classList.toggle('open');
+    });
+
+    document.getElementById('btnApplyOrdersCsv').addEventListener('click', () => {
+      const parsed = parseCsvOrders(document.getElementById('ordersCsvInput').value);
+      if (parsed.length === 0) { showToast('Không đọc được dòng đơn nào hợp lệ'); return; }
+      liveOrders = parsed;
+      renderStep1Orders();
+      runAndRender();
+      showToast(`Đã cập nhật ${parsed.length} đơn hàng`);
+    });
+
+    document.getElementById('btnApplyTxCsv').addEventListener('click', () => {
+      const parsed = parseCsvStatements(document.getElementById('statementsCsvInput').value);
+      if (parsed.length === 0) { showToast('Không đọc được dòng sao kê nào hợp lệ'); return; }
+      liveStatements = parsed;
+      renderStep2Statements();
+      runAndRender();
+      showToast(`Đã cập nhật ${parsed.length} giao dịch sao kê`);
+    });
+
+    // File upload + Drag & Drop
+    function handleStatementFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const parsed = parseCsvStatements(String(ev.target.result || ''));
+        if (parsed.length === 0) { showToast('File CSV chưa đúng định dạng cột'); return; }
+        liveStatements = parsed;
+        syncCsvBoxes();
+        renderStep2Statements();
+        runAndRender();
+        showToast(`Đã nhập ${parsed.length} giao dịch từ ${file.name}`);
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    document.getElementById('fileStatementInput').addEventListener('change', (e) => {
+      handleStatementFile(e.target.files[0]);
+    });
+
+    const dz = document.getElementById('csvDropzone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      handleStatementFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('btnRunReconcileTop').addEventListener('click', () => goToStep(3));
+    document.getElementById('btnRunReconcileBottom').addEventListener('click', () => goToStep(3));
+    document.getElementById('dateWindowInput').addEventListener('change', runAndRender);
+
+    document.querySelectorAll('.pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         activeFilter = btn.dataset.filter;
-        renderTables();
+        renderStep3Tables();
+      });
+    });
+
+    document.querySelectorAll('.view-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.view-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const isTx = tab.dataset.view === 'transactions';
+        document.getElementById('viewTransactions').style.display = isTx ? 'block' : 'none';
+        document.getElementById('viewOrders').style.display = isTx ? 'none' : 'block';
+        closeInspector();
       });
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      renderTables();
-    });
-
-    document.getElementById('reconcileTableBody').addEventListener('click', (e) => {
-      const row = e.target.closest('tr');
-      if (!row) return;
-      const ordId = row.dataset.orderId;
-      selectedOrderId = (selectedOrderId === ordId) ? '' : ordId;
-      renderTables();
-      if (selectedOrderId) {
-        const target = document.querySelector(`[data-order-row="${selectedOrderId}"]`);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    });
-
-    document.getElementById('ordersTableBody').addEventListener('click', (e) => {
-      const row = e.target.closest('tr');
-      if (!row) return;
-      const ordId = row.dataset.orderRow;
-      selectedOrderId = (selectedOrderId === ordId) ? '' : ordId;
-      renderTables();
+      renderStep3Tables();
     });
 
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       if (!currentReport) return;
-      const headers = ['MaGD', 'NganHang', 'NgayGD', 'SoTien', 'NoiDung', 'MaDonKhop', 'KhachHang', 'CachKhop', 'ChenhLech', 'TrangThai', 'GhiChu'];
+      const headers = ['MaGD', 'NganHang', 'NgayGD', 'SoTien', 'NoiDung', 'MaDonKhop', 'KhachHang', 'CachKhop', 'TrangThai', 'GhiChu'];
       const rows = currentReport.results.map((r) => [
         r.txId, r.bank, r.txDate, r.amount, `"${r.description.replace(/"/g, '""')}"`,
         r.matchedOrderId, `"${r.matchedCustomer.replace(/"/g, '""')}"`, r.matchMethodLabel,
-        r.diffAmount, r.statusLabel, `"${r.note.replace(/"/g, '""')}"`
+        r.statusLabel, `"${r.note.replace(/"/g, '""')}"`
       ].join(','));
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'KetQuaDoiSoat.csv';
       a.click();
       URL.revokeObjectURL(url);
+      showToast('Đã xuất file KetQuaDoiSoat.csv');
     });
 
-    // Initial boot
-    populateCsvTextareas();
-    renderReport(reconcile(SAMPLE_ORDERS, SAMPLE_STATEMENTS, { dateWindowDays: 3 }));
+    // Boot
+    syncCsvBoxes();
+    renderStep1Orders();
+    renderStep2Statements();
+    runAndRender();
   </script>
 </body>
 </html>
