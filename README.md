@@ -1,12 +1,14 @@
 # vn-sme-offline-tools
 
-Nine single-page tools for Vietnamese small businesses, running in the browser with no server: VietQR cashier, receivables aging, wholesale quotes, fleet fuel and toll reconciliation, e-invoice XML checks and a few more. Data stays on your device.
+Nine single-page browser tools for Vietnamese small businesses: VietQR cashier, receivables aging, quotes, fleet reconciliation. No server, and data stays on your device.
 
 *Bộ 9 công cụ chạy ngay trong trình duyệt cho hộ kinh doanh và doanh nghiệp nhỏ: tạo VietQR thu tiền, đối chiếu công nợ, báo giá sỉ, đối soát đội xe, kiểm tra hóa đơn XML. Dữ liệu nằm trên máy bạn, không gửi đi đâu.*
 
 Status: demos and templates. Adapt the fields to your own business before relying on the numbers.
 
 ## Try it
+
+Requires a current Chrome, Edge or Firefox. Nothing to install.
 
 Open https://tthanh2k6.github.io/vn-sme-offline-tools/ (GitHub Pages), or clone the repo and open `index.html` in Chrome, Edge or Firefox:
 
@@ -25,29 +27,6 @@ A 41-second silent video tour is in [assets/video/gioi-thieu-720p.mp4](assets/vi
 [`tools/fleet-reconciler.html`](tools/fleet-reconciler.html) loads sample data for a distribution fleet. With that sample, the summary row shows 1.820 km driven, a fuel norm of 333,0 L against 375,2 L actually filled (45,5 L over), VETC toll reconciliation of 1.767.000 đ, and a driver pay total of 5.192.771 đ after deducting excess fuel and wrong-route tolls. Import your own trip sheet with the "Nhập file excel / CSV" button.
 
 ![Fleet fuel, toll and driver pay reconciler](assets/screenshots/fleet-reconciler.png)
-
-## How it works
-
-- Each tool is one HTML page with vanilla JavaScript. No server, build step or account.
-- The fleet reconciler and the year-end party check-in save their state in `localStorage`, so a refresh keeps your work. The VietQR cashier stores only its webhook settings; its sales list returns to the sample data on reload.
-- All names, tax IDs, phone numbers and bank accounts in the sample data are placeholders (for example `0100000001`, `0900 000 000`, account `0000000000`). Enter your own details before using the QR codes.
-- Three optional features use the network and stay off until you configure them: the cashier can call a Google Apps Script webhook if you paste its URL, the quote builder can load a price list from a published Google Sheets CSV link, and the cashier can show a QR image from the public `img.vietqr.io` API. Everything else works offline.
-
-## Known gaps
-
-- The Apps Script that would receive SePay / Casso payment notifications (`sepay_casso_telegram_sheets_webhook.gs`, named in the cashier page) is not in this repository. Without it the cashier cannot see real bank transfers. The voice alert runs only from the simulation buttons, so it does not yet protect against fake transfer screenshots.
-- The party check-in badge is a decorative pattern, not a scannable QR code. Guests are checked in by typing the ticket code or with a keyboard-mode barcode scanner.
-- The nail salon booking form is not connected to anything. It only shows a confirmation popup.
-- The fleet reconciler rejects old `.xls` files. Save them as `.xlsx` or `.csv` first.
-
-## Files
-
-```
-index.html              hub page
-tools/<slug>.html       one file per tool
-assets/fonts/           Work Sans + JetBrains Mono (SIL OFL 1.1)
-assets/screenshots/     1280x800 screenshots used by the hub and this README
-```
 
 ## Tools
 
@@ -120,6 +99,29 @@ Gives each guest a ticket code and badge, checks guests in by ticket code, block
 Landing and booking page for Vietnamese-owned nail salons abroad. Name, address, hours and currency come from URL parameters. Connect the booking form to a booking system or form service before real customers use it (see Known gaps).
 
 ![Nail salon booking page template](assets/screenshots/nail-salon-booking.png)
+
+## How it works
+
+- Each tool is one HTML page with vanilla JavaScript. No server, build step or account.
+- The fleet reconciler and the year-end party check-in save their state in `localStorage`, so a refresh keeps your work. The VietQR cashier stores only its webhook settings; its sales list returns to the sample data on reload.
+- All names, tax IDs, phone numbers and bank accounts in the sample data are placeholders (for example `0100000001`, `0900 000 000`, account `0000000000`). Enter your own details before using the QR codes.
+- Three optional features use the network and stay off until you configure them: the cashier can call a Google Apps Script webhook if you paste its URL, the quote builder can load a price list from a published Google Sheets CSV link, and the cashier can show a QR image from the public `img.vietqr.io` API. Everything else works offline.
+
+## Known gaps
+
+- The Apps Script that would receive SePay / Casso payment notifications (`sepay_casso_telegram_sheets_webhook.gs`, named in the cashier page) is not in this repository. Without it the cashier cannot see real bank transfers. The voice alert runs only from the simulation buttons, so it does not yet protect against fake transfer screenshots.
+- The party check-in badge is a decorative pattern, not a scannable QR code. Guests are checked in by typing the ticket code or with a keyboard-mode barcode scanner.
+- The nail salon booking form is not connected to anything. It only shows a confirmation popup.
+- The fleet reconciler rejects old `.xls` files. Save them as `.xlsx` or `.csv` first.
+
+## Files
+
+```
+index.html              hub page
+tools/<slug>.html       one file per tool
+assets/fonts/           Work Sans + JetBrains Mono (SIL OFL 1.1)
+assets/screenshots/     1280x800 screenshots used by the hub and this README
+```
 
 ## Technical notes
 
